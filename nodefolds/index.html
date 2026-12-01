@@ -200,15 +200,14 @@ footer a:hover{color:#fff}
 .fn b{color:var(--accent);font-weight:600}
 .fticks i{width:60px}
 .fstage{position:relative;display:grid;place-items:center;aspect-ratio:1;width:min(100%,72svh);margin:0 auto}
-.fglow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,20,.45),transparent 70%);filter:blur(10px)}
-.fring{position:absolute;inset:2%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,150,90,.55) 80%,transparent 90%);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));opacity:.7}
-.fmark{position:relative;width:78%;overflow:visible;filter:drop-shadow(0 40px 80px rgba(0,0,0,.6))}
-.fq .fqi{transform-box:view-box;transform-origin:50% 50%}
-.fq .e{opacity:0}
+.fglow{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,20,.5),transparent 72%);filter:blur(16px)}
+.fmark{position:relative;width:80%;overflow:visible}
+.fqi{transform-box:fill-box;transform-origin:50% 50%}
+.fqi .e{opacity:0}
 .flabels{position:absolute;inset:0;pointer-events:none}
 .fl{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;background:rgba(22,16,14,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 18px 40px rgba(0,0,0,.55);opacity:0}
 .fl i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-.fl.l0{top:4%;left:-4%}.fl.l1{top:4%;right:-4%}.fl.l2{bottom:4%;right:-4%}.fl.l3{bottom:4%;left:-4%}
+.fl.l0{top:9%;left:0}.fl.l1{top:9%;right:0}.fl.l2{bottom:9%;right:0}.fl.l3{bottom:9%;left:0}
 @media (max-width:860px){
   .folds .pin{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:10px;padding:84px 0 24px}
   .fstage{order:-1;width:min(78vw,40svh)}.fxs{height:220px}.fx h2{font-size:34px}.fx .sub{font-size:16px;margin-top:10px}.fl{display:none}
@@ -279,12 +278,16 @@ footer a:hover{color:#fff}
   </div>
   <div class="fstage">
     <div class="fglow m" id="fglow"></div>
-    <div class="fring m" id="fring"></div>
-    <svg class="fmark m" id="fmark" viewBox="-8 -8 116 116" aria-hidden="true">
-      <defs><linearGradient id="fqEg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb27a"/><stop offset=".55" stop-color="#ff5a14"/><stop offset="1" stop-color="#c42a00"/></linearGradient>
-      <g id="fqE"><path d="M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z" fill="url(#fqEg)"/><path d="M8 27 27 8V24a3 3 0 0 1-3 3Z" fill="#ffd2b4"/></g>
-      <mask id="nfm2" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><rect x="-20" y="-20" width="140" height="140" fill="#fff"/><path d="M50 8C52 38 62 48 92 50C62 52 52 62 50 92C48 62 38 52 8 50C38 48 48 38 50 8Z" fill="#000"/></mask></defs>
-      <g mask="url(#nfm2)"><g class="fq" transform="rotate(0 50 50)"><g class="fqi"><use href="#nfq" class="w"/><use href="#fqE" class="e"/></g></g><g class="fq" transform="rotate(90 50 50)"><g class="fqi"><use href="#nfq" class="w"/><use href="#fqE" class="e"/></g></g><g class="fq" transform="rotate(180 50 50)"><g class="fqi"><use href="#nfq" class="w"/><use href="#fqE" class="e"/></g></g><g class="fq" transform="rotate(270 50 50)"><g class="fqi"><use href="#nfq" class="w"/><use href="#fqE" class="e"/></g></g></g>
+    <svg class="fmark m" id="fmark" viewBox="-12 -12 124 124" aria-hidden="true">
+      <defs>
+        <linearGradient id="fqEg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb27a"/><stop offset=".5" stop-color="#ff5a14"/><stop offset="1" stop-color="#b52600"/></linearGradient>
+        <linearGradient id="fqDg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c2522"/><stop offset="1" stop-color="#15110f"/></linearGradient>
+        <linearGradient id="fqFg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe1cc"/><stop offset="1" stop-color="#ffb48c"/></linearGradient>
+        <g id="fqD"><path d="M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z" fill="url(#fqDg)" stroke="rgba(255,255,255,.10)" stroke-width=".35"/><path d="M8 27 27 8V24a3 3 0 0 1-3 3Z" fill="#3a302b"/></g>
+        <g id="fqE"><path d="M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z" fill="url(#fqEg)"/><path d="M8 27 27 8V24a3 3 0 0 1-3 3Z" fill="url(#fqFg)"/></g>
+        <mask id="fqm" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><rect x="-20" y="-20" width="140" height="140" fill="#fff"/><path d="M50 8C52 38 62 48 92 50C62 52 52 62 50 92C48 62 38 52 8 50C38 48 48 38 50 8Z" fill="#000"/><rect x="48.4" y="-20" width="3.2" height="140" fill="#000"/><rect x="-20" y="48.4" width="140" height="3.2" fill="#000"/></mask>
+      </defs>
+      <g transform="rotate(0 50 50)"><g class="fqi"><g mask="url(#fqm)"><use href="#fqD"/><use href="#fqE" class="e"/></g></g></g><g transform="rotate(90 50 50)"><g class="fqi"><g mask="url(#fqm)"><use href="#fqD"/><use href="#fqE" class="e"/></g></g></g><g transform="rotate(180 50 50)"><g class="fqi"><g mask="url(#fqm)"><use href="#fqD"/><use href="#fqE" class="e"/></g></g></g><g transform="rotate(270 50 50)"><g class="fqi"><g mask="url(#fqm)"><use href="#fqD"/><use href="#fqE" class="e"/></g></g></g>
     </svg>
     <div class="flabels"><span class="fl l0"><i></i>Intelligence</span><span class="fl l1"><i></i>Creation</span><span class="fl l2"><i></i>Engine</span><span class="fl l3"><i></i>Devices</span></div>
   </div>
@@ -406,7 +409,7 @@ document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.datase
   // cards spotlight
   $$(".card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", e.clientX - r.left + "px"); c.style.setProperty("--y", e.clientY - r.top + "px"); }));
   const hero = $(".hero"), mani = $(".mani"), theater = $(".theater"), folds = $(".folds");
-  const tts = $$(".dtx"), rvs = $$(".rv"), fxs = $$(".fx"), fqs = $$(".fq .fqi"), fqe = $$(".fq .e"), fls = $$(".fl"), fts = $$(".fticks b");
+  const tts = $$(".dtx"), rvs = $$(".rv"), fxs = $$(".fx"), fqs = $$(".fqi"), fqe = $$(".fqi .e"), fls = $$(".fl"), fts = $$(".fticks b");
   // smoothed values glide toward their targets, like a camera move
   const S = {}, T = {}; const k = RM ? 1 : .16;
   const sm = (key, target) => { T[key] = target; if (S[key] === undefined) S[key] = target; return S[key]; };
@@ -447,14 +450,14 @@ document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.datase
       const all = ease(clamp((f - 3.55) / .5));
       fxs.forEach((t, i) => { const d = f - i, dd = i === 0 ? Math.max(0, d) : (i === n - 1 ? Math.min(0, d) : d), a = Math.abs(dd), o = clamp(1 - (a - .3) / .2);
         t.style.opacity = o * clamp(fe * 1.4); t.style.transform = "translateY(" + (-dd * 40) + "px)"; t.style.pointerEvents = o > .5 ? "auto" : "none"; });
-      fqs.forEach((g, i) => { const act = clamp(1 - Math.abs(f - i) / .75), lit = Math.max(act, all);
-        const out = act * (1 - all) * 7; g.style.transform = "translate(" + (D[i][0] * out) + "px," + (D[i][1] * out) + "px) scale(" + (1 + act * (1 - all) * .04) + ")";
-        g.style.opacity = .22 + .78 * Math.max(lit, 1 - fe);
+      fqs.forEach((g, i) => { const act = clamp(1 - Math.abs(f - i) / .7) * (1 - all), lit = Math.max(act, all);
+        const out = act * 5; g.style.transform = "translate(" + (D[i][0] * out) + "px," + (D[i][1] * out) + "px) scale(" + (1 + act * .05) + ")";
+        g.style.filter = act > .02 ? "drop-shadow(0 0 " + (act * 6).toFixed(2) + "px rgba(255,90,20," + (act * .55).toFixed(3) + "))" : "none";
         fqe[i].style.opacity = lit; });
       fls.forEach((l, i) => { const act = clamp(1 - Math.abs(f - i) / .6) * (1 - all), v = Math.max(act, all * .9); l.style.opacity = v; l.style.transform = "translateY(" + ((1 - v) * 12) + "px)"; });
       fts.forEach((b, i) => b.style.transform = "scaleX(" + clamp(f - i + .5) + ")");
-      $("#fmark").style.transform = "scale(" + (.86 + fe * .14 + all * .04) + ") rotate(" + ((1 - fe) * -20 + all * 45) + "deg)";
-      $("#fring").style.transform = "rotate(" + (fp * 540) + "deg)"; $("#fglow").style.opacity = .35 + fe * .4 + all * .4;
+      $("#fmark").style.transform = "translateY(" + ((1 - fe) * 6) + "vh) scale(" + (.9 + fe * .1 + all * .03) + ")"; $("#fmark").style.opacity = clamp(fe * 1.3);
+      $("#fglow").style.opacity = (.25 + all * .55) * fe; $("#fglow").style.transform = "scale(" + (.8 + all * .25) + ")";
     }
     // principles: words light up as you read
     const mp = sm("mani", R[2].p), lit = mp * 1.15 * words.length;
