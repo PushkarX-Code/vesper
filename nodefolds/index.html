@@ -204,6 +204,7 @@ footer a:hover{color:#fff}
 .fprog .mq.on{fill:#ff6a1f;filter:drop-shadow(0 0 4px rgba(255,90,20,.7))}.fprog .mq.on .mf{fill:#ffd2b4}
 #fcount{font-variant-numeric:tabular-nums}
 .fstage{position:relative;display:grid;place-items:center;aspect-ratio:1;width:min(100%,72svh);margin:0 auto}
+.fwave{position:absolute;inset:12%;border-radius:50%;box-shadow:0 0 0 2px rgba(255,140,80,.9),0 0 40px rgba(255,90,20,.6),inset 0 0 40px rgba(255,90,20,.35);opacity:0;pointer-events:none}
 .fglow{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,20,.5),transparent 72%);filter:blur(16px)}
 .fmark{position:relative;width:80%;overflow:visible}
 .fqi{transform-box:fill-box;transform-origin:50% 50%}
@@ -281,7 +282,7 @@ footer a:hover{color:#fff}
     <div class="fprog"><svg viewBox="0 0 100 100" aria-hidden="true"><g mask="url(#fqm)"><g transform="rotate(0 50 50)"><g class="mq"><path d="M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z"/><path d="M8 27 27 8V24a3 3 0 0 1-3 3Z" class="mf"/></g></g><g transform="rotate(90 50 50)"><g class="mq"><path d="M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z"/><path d="M8 27 27 8V24a3 3 0 0 1-3 3Z" class="mf"/></g></g><g transform="rotate(180 50 50)"><g class="mq"><path d="M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z"/><path d="M8 27 27 8V24a3 3 0 0 1-3 3Z" class="mf"/></g></g><g transform="rotate(270 50 50)"><g class="mq"><path d="M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z"/><path d="M8 27 27 8V24a3 3 0 0 1-3 3Z" class="mf"/></g></g></g></svg><span id="fcount">Piece 1 of 4</span></div>
   </div>
   <div class="fstage">
-    <div class="fglow m" id="fglow"></div>
+    <div class="fglow m" id="fglow"></div><div class="fwave" id="fwave"></div>
     <svg class="fmark m" id="fmark" viewBox="-12 -12 124 124" aria-hidden="true">
       <defs>
         <linearGradient id="fqEg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb27a"/><stop offset=".5" stop-color="#ff5a14"/><stop offset="1" stop-color="#b52600"/></linearGradient>
@@ -356,7 +357,7 @@ footer a:hover{color:#fff}
 <section class="end" id="contact"><div class="wrap">
   <h2 class="rv">Build what is next<br><span class="grad">with us.</span></h2>
   <p class="sub rv" style="margin:20px auto 0">Node Folds is independent. Partners, builders and people who believe in the mission, we would love to hear from you.</p>
-  <div class="ctas rv"><a class="btn w" data-link="email">Get in touch</a><a class="btn g" data-link="kofi">Support our work</a></div>
+  <div class="ctas rv"><a class="btn w" href="contact">Get in touch</a><a class="btn g" data-link="kofi">Support our work</a></div>
 </div></section>
 
 <footer>
@@ -368,7 +369,7 @@ footer a:hover{color:#fff}
       <div><h4>Products</h4><a href="vesper">Vesper</a><a data-link="windows">Vesper for Windows</a><a href="vesper#studio">Vesper Studio</a><a data-link="web">Open Vesper</a></div>
       <div><h4>Resources</h4><a href="vesper#download">Downloads</a><a data-link="github">GitHub repository</a><a data-link="web">Guides and resources</a></div>
       <div><h4>Support</h4><a href="support">Contact support</a><a href="support#report">Report a problem</a><a data-link="kofi">Support our work</a></div>
-      <div><h4>Node Folds</h4><a data-link="email">Business enquiries</a><a data-link="privacy">Privacy policy</a><a data-link="terms">Terms of use</a></div>
+      <div><h4>Node Folds</h4><a href="contact">Contact us</a><a href="contact#business">Business enquiries</a><a data-link="privacy">Privacy policy</a><a data-link="terms">Terms of use</a></div>
     </div>
     <div class="social">
       <a data-link="github" aria-label="Node Folds on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5 0 0-1 0-3 1.5a13.4 13.4 0 0 0-8 0C6 2 5 2 5 2c-.3 1.1-.3 2.3 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1.1-.8 1.7-.2.6-.2 1.2-.2 1.8v4"/><path d="M9 18c-4.5 2-5-2-7-2"/></svg></a>
@@ -457,17 +458,22 @@ document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.datase
         t.style.opacity = o * clamp(fe * 1.4); t.style.transform = "translateY(" + (-dd * 40) + "px)"; t.style.pointerEvents = o > .5 ? "auto" : "none"; });
       // pieces fly in one by one from their corner and lock into place
       const land = i => ease(clamp((f - i + .45) / .7));
-      fqs.forEach((g, i) => { const pi = land(i), off = (1 - pi) * 46, rot = (1 - pi) * (i % 2 ? 32 : -32);
-        g.style.transform = "translate(" + (-off) + "px," + (-off) + "px) rotate(" + rot + "deg) scale(" + (.82 + pi * .18) + ")";
+      // impact: the moment a piece locks in it bumps, flashes and sends out a ring
+      const hit = i => { const t = (f - i - .25) / .4; return t > 0 && t < 1 ? Math.sin(Math.PI * t) * (1 - t * .3) : 0; };
+      let shock = 0, shockT = 0;
+      fqs.forEach((g, i) => { const pi = land(i), off = (1 - pi) * 46, rot = (1 - pi) * (i % 2 ? 32 : -32), h = hit(i) * (1 - all);
+        if (h > shock) { shock = h; shockT = clamp((f - i - .25) / .4); }
+        g.style.transform = "translate(" + (-off) + "px," + (-off) + "px) rotate(" + rot + "deg) scale(" + (.82 + pi * .18 + h * .07) + ")";
         g.style.opacity = clamp(pi * 1.6);
-        const flash = clamp(1 - Math.abs(f - i - .1) / .45) * (1 - all);
-        g.style.filter = flash > .02 || all > .02 ? "drop-shadow(0 0 " + (Math.max(flash, all * .6) * 7).toFixed(2) + "px rgba(255,90,20," + (Math.max(flash, all * .6) * .6).toFixed(3) + "))" : "none"; });
+        const gl = Math.max(h, all * .6);
+        g.style.filter = gl > .02 ? "drop-shadow(0 0 " + (gl * 10).toFixed(2) + "px rgba(255,100,30," + Math.min(1, gl * .95).toFixed(3) + ")) brightness(" + (1 + h * .35).toFixed(3) + ")" : "none"; });
+      const wv = $("#fwave"); wv.style.opacity = shock > .01 ? (1 - shockT) * .9 : 0; wv.style.transform = "scale(" + (.7 + shockT * .7) + ")";
       fls.forEach((l, i) => { const v = clamp((land(i) - .55) / .45) * (all > .01 ? .9 : 1); l.style.opacity = v; l.style.transform = "translateY(" + ((1 - v) * 12) + "px)"; });
       let landed = 0; mqs.forEach((m, i) => { const on = land(i) > .92; m.classList.toggle("on", on); if (on) landed++; });
       const label = all > .5 ? "All four, together." : "Piece " + Math.min(4, Math.max(1, Math.round(f) + 1)) + " of 4";
       if (label !== lastCount) { fcount.textContent = label; lastCount = label; }
-      $("#fmark").style.transform = "translateY(" + ((1 - fe) * 6) + "vh) scale(" + (.9 + fe * .1 + all * .03) + ")"; $("#fmark").style.opacity = clamp(fe * 1.3);
-      $("#fglow").style.opacity = (.25 + all * .55) * fe; $("#fglow").style.transform = "scale(" + (.8 + all * .25) + ")";
+      $("#fmark").style.transform = "translateY(" + ((1 - fe) * 6) + "vh) scale(" + (.9 + fe * .1 + all * .03 + shock * .025) + ")"; $("#fmark").style.opacity = clamp(fe * 1.3);
+      $("#fglow").style.opacity = Math.min(1, (.2 + all * .55 + shock * .6) * fe); $("#fglow").style.transform = "scale(" + (.8 + all * .25) + ")";
     }
     // principles: words light up as you read
     const mp = sm("mani", R[2].p), lit = mp * 1.15 * words.length;
