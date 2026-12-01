@@ -254,7 +254,35 @@ footer a:hover{color:#fff}
 .cform input:focus,.cform select:focus,.cform textarea:focus{box-shadow:inset 0 0 0 1.5px var(--accent)}
 .cform textarea{min-height:150px;resize:vertical}.cform .fld{margin-bottom:14px}
 .cform .btn{margin-top:8px;border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:600}
-.cnote{margin-top:14px;font-size:13.5px;color:#77777e}
+
+.tf{position:relative;margin-top:16px;padding:40px 44px 36px;border-radius:30px;background:radial-gradient(600px 300px at 100% 0%,rgba(255,96,24,.10),transparent 70%),#0c0c0f;box-shadow:inset 0 0 0 1px var(--line);min-height:460px;display:flex;flex-direction:column;overflow:hidden}
+.tfhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}
+.tfp{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:#a1a1a6}.tfp svg{width:30px;height:30px}
+.tfp .mq{fill:rgba(255,255,255,.10);transition:fill .35s var(--ease),filter .35s var(--ease)}.tfp .mq .mf{fill:rgba(255,255,255,.06)}
+.tfp .mq.on{fill:#ff6a1f;filter:drop-shadow(0 0 4px rgba(255,90,20,.7))}.tfp .mq.on .mf{fill:#ffd2b4}
+.tfk{font-size:13px;color:#77777e}
+.tfs{position:relative;flex:1;min-height:250px}
+.st{position:absolute;inset:0;opacity:0;transform:translateY(28px);pointer-events:none;transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.st.on{opacity:1;transform:none;pointer-events:auto}.st.up{opacity:0;transform:translateY(-28px)}
+.st label{display:flex;align-items:baseline;gap:14px;font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1.2;margin-bottom:26px}
+.st label b{font-size:15px;font-weight:600;color:var(--accent);min-width:14px}
+.st input,.st textarea{width:100%;font:inherit;font-size:clamp(20px,2.4vw,28px);color:#fff;background:transparent;border:0;border-bottom:1.5px solid rgba(255,255,255,.18);padding:10px 2px 14px;outline:none;transition:border-color .25s}
+.st input:focus,.st textarea:focus{border-bottom-color:var(--accent)}.st input::placeholder,.st textarea::placeholder{color:#4a4a50}
+.st textarea{min-height:130px;resize:none;line-height:1.45}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px}@media (max-width:700px){.opts{grid-template-columns:1fr}}
+.opts button{display:flex;align-items:center;gap:14px;text-align:left;font:inherit;font-size:17px;font-weight:550;color:#e8e8e6;padding:16px 18px;border-radius:16px;border:0;cursor:pointer;background:#141417;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);transition:box-shadow .2s,background .2s,transform .2s}
+.opts button:hover{background:#19191d;transform:translateY(-1px)}
+.opts button.sel{background:rgba(255,106,31,.12);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.opts kbd{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;font:inherit;font-size:12.5px;font-weight:700;color:#a1a1a6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.opts button.sel kbd{color:#1a0a04;background:var(--accent);box-shadow:none}
+.done{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.ok{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#ff7a2e,#ff520c 50%,#c42a00);box-shadow:0 0 50px rgba(255,90,20,.45);margin-bottom:22px}.ok svg{width:30px;height:30px}
+.done h3{margin:0;font-size:clamp(30px,3.6vw,46px);font-weight:600;letter-spacing:-.04em}.done p{margin:12px 0 0;color:var(--muted);font-size:18px;max-width:520px}
+.tferr{min-height:22px;margin:16px 0 0;color:#ff8a70;font-size:14.5px}
+.tfnav{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}.tfnav .btn.g{background:transparent}.tfnav .btn{border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:600}
+#tfback[hidden],.tf.fin .tfnav,.tf.fin .tfk{display:none}
+@media (max-width:600px){.tf{padding:28px 22px}.tfk{display:none}}
+
 </style>
 </head>
 <body>
@@ -267,16 +295,23 @@ footer a:hover{color:#fff}
 <section class="contact"><div class="wrap">
   <div class="eyebrow fade" style="animation-delay:.1s">Contact</div>
   <h1><span class="ln"><span style="animation-delay:.2s">Get in</span></span><span class="ln"><span class="grad" style="animation-delay:.35s">touch.</span></span></h1>
-  <p class="lede fade" style="animation-delay:.7s">Questions, ideas, partnerships or a problem to fix. Write to the right team and a real person will reply, usually within two working days.</p>
+  <p class="lede fade" style="animation-delay:.7s">Questions, ideas, partnerships or a problem to fix. Send us a message below, or write to the right team directly. A real person will reply, usually within two working days.</p>
   <div class="cgrid"><div class="card ccard rv" id="general"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div><h3>General</h3><p>Questions about Node Folds, our mission or what we are building.</p><a class="mail" href="mailto:hello@nodefolds.com">hello@nodefolds.com</a></div><div class="card ccard rv" id="support"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg></div><h3>Product support</h3><p>Help with Vesper, a bug, or something that is not working.</p><a class="mail" href="mailto:support@nodefolds.com">support@nodefolds.com</a></div><div class="card ccard rv" id="business"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1"/></svg></div><h3>Business and partnerships</h3><p>Partnerships, licensing, enterprise and investment conversations.</p><a class="mail" href="mailto:hello@nodefolds.com">hello@nodefolds.com</a></div><div class="card ccard rv" id="privacy"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Privacy and legal</h3><p>Data requests, privacy questions and legal notices.</p><a class="mail" href="mailto:privacy@nodefolds.com">privacy@nodefolds.com</a></div></div>
-  <form class="cform rv" id="cform">
-    <h3>Send a message</h3><p>Write it here and we will open it in your email app, addressed to the right team.</p>
-    <div class="frow"><div class="fld"><label for="cn">Your name</label><input id="cn" required autocomplete="name"></div>
-    <div class="fld"><label for="ct">Topic</label><select id="ct"><option value="hello@nodefolds.com|General question">General question</option><option value="support@nodefolds.com|Product support">Product support</option><option value="hello@nodefolds.com|Business and partnerships">Business and partnerships</option><option value="privacy@nodefolds.com|Privacy and legal">Privacy and legal</option></select></div></div>
-    <div class="fld"><label for="cm">Message</label><textarea id="cm" required></textarea></div>
-    <button class="btn w" type="submit">Open in my email app</button>
-    <p class="cnote">Nothing is sent through this page. Your email app opens with the message ready to send.</p>
-  </form>
+  <section class="tf rv" id="tf" aria-live="polite">
+    <svg width="0" height="0" style="position:absolute"><defs><mask id="tfm" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><rect x="-20" y="-20" width="140" height="140" fill="#fff"/><path d="M50 8C52 38 62 48 92 50C62 52 52 62 50 92C48 62 38 52 8 50C38 48 48 38 50 8Z" fill="#000"/><rect x="48.4" y="-20" width="3.2" height="140" fill="#000"/><rect x="-20" y="48.4" width="140" height="3.2" fill="#000"/></mask></defs></svg>
+    <div class="tfhead"><div class="tfp"><svg viewBox="0 0 100 100" aria-hidden="true"><g mask="url(#tfm)"><g transform="rotate(0 50 50)"><g class="mq"><path d="M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z"/><path d="M8 27 27 8V24a3 3 0 0 1-3 3Z" class="mf"/></g></g><g transform="rotate(90 50 50)"><g class="mq"><path d="M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z"/><path d="M8 27 27 8V24a3 3 0 0 1-3 3Z" class="mf"/></g></g><g transform="rotate(180 50 50)"><g class="mq"><path d="M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z"/><path d="M8 27 27 8V24a3 3 0 0 1-3 3Z" class="mf"/></g></g><g transform="rotate(270 50 50)"><g class="mq"><path d="M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z"/><path d="M8 27 27 8V24a3 3 0 0 1-3 3Z" class="mf"/></g></g></g></svg><span id="tfc">Step 1 of 4</span></div><span class="tfk">Press Enter to continue</span></div>
+    <div class="tfs">
+      <div class="st" data-k="name"><label for="f_name"><b>1</b><span>First, what should we call you?</span></label><input id="f_name" autocomplete="name" placeholder="Type your name" maxlength="80"></div>
+      <div class="st" data-k="email"><label for="f_email"><b>2</b><span><span id="hi">Nice to meet you.</span> What is your email?</span></label><input id="f_email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="120"></div>
+      <div class="st" data-k="topic"><label><b>3</b><span>What would you like to talk about?</span></label><div class="opts" id="opts">
+        <button type="button" data-v="general"><kbd>A</kbd>General question</button><button type="button" data-v="support"><kbd>B</kbd>Product support</button><button type="button" data-v="business"><kbd>C</kbd>Business and partnerships</button><button type="button" data-v="privacy"><kbd>D</kbd>Privacy and legal</button></div></div>
+      <div class="st" data-k="message"><label for="f_msg"><b>4</b><span>Tell us more.</span></label><textarea id="f_msg" placeholder="Write your message" maxlength="5000"></textarea></div>
+      <div class="st done" data-k="done"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3 id="okh">Thank you.</h3><p id="okp">Your message is with our team. We usually reply within two working days.</p></div>
+    </div>
+    <input id="f_co" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+    <p class="tferr" id="tferr"></p>
+    <div class="tfnav"><button type="button" class="btn g" id="tfback">Back</button><button type="button" class="btn w" id="tfnext">OK</button></div>
+  </section>
 </div></section>
 <footer>
   <div class="wrap">
@@ -310,10 +345,37 @@ const LINKS = {
   x: "", reddit: "", instagram: "", youtube: "", linkedin: ""
 };
 document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.dataset.link]; if (u) { a.href = u; if (/^https?:/.test(u)) { a.target = "_blank"; a.rel = "noopener"; } } else a.hidden = true; });
-document.getElementById("cform").addEventListener("submit", e => { e.preventDefault();
-  const [to, topic] = document.getElementById("ct").value.split("|"), name = document.getElementById("cn").value.trim(), msg = document.getElementById("cm").value.trim();
-  location.href = "mailto:" + to + "?subject=" + encodeURIComponent(topic + (name ? " from " + name : "")) + "&body=" + encodeURIComponent(msg + (name ? "\n\n" + name : "")); });
-const t = location.hash && document.querySelector(location.hash); if (t) { const v = { general: "hello@nodefolds.com|General question", support: "support@nodefolds.com|Product support", business: "hello@nodefolds.com|Business and partnerships", privacy: "privacy@nodefolds.com|Privacy and legal" }[location.hash.slice(1)]; if (v) document.getElementById("ct").value = v; }
+(() => {
+  const $ = id => document.getElementById(id), steps = [...document.querySelectorAll(".st")], mq = [...document.querySelectorAll(".tfp .mq")];
+  const data = { name: "", email: "", topic: "", message: "" }, t0 = Date.now(); let at = 0, busy = false;
+  const fromHash = location.hash.slice(1); if (["general","support","business","privacy"].includes(fromHash)) data.topic = fromHash;
+  const err = m => { $("tferr").textContent = m || ""; };
+  function show(i){ steps.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("up", k < i); });
+    at = i; mq.forEach((m, k) => m.classList.toggle("on", k < i || i === 4)); $("tfc").textContent = i === 4 ? "Sent" : "Step " + (i + 1) + " of 4";
+    $("tfback").hidden = i === 0 || i === 4; $("tfnext").textContent = i === 3 ? "Send message" : "OK"; document.querySelector(".tfk").textContent = i === 3 ? "Press Ctrl + Enter to send" : (i === 2 ? "Press A, B, C or D" : "Press Enter to continue"); err();
+    if (i === 1) $("hi").textContent = "Nice to meet you, " + data.name.split(" ")[0] + ".";
+    if (i === 2) document.querySelectorAll("#opts button").forEach(b => b.classList.toggle("sel", b.dataset.v === data.topic));
+    const f = steps[i].querySelector("input,textarea"); if (f) setTimeout(() => f.focus({preventScroll: true}), 350); }
+  async function next(){ if (busy) return; err();
+    if (at === 0) { data.name = $("f_name").value.trim(); if (!data.name) return err("Please type your name."); }
+    if (at === 1) { data.email = $("f_email").value.trim(); if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(data.email)) return err("Please enter a valid email address."); }
+    if (at === 2) { if (!data.topic) return err("Please choose a topic."); }
+    if (at === 3) { data.message = $("f_msg").value.trim(); if (data.message.length < 2) return err("Please write a short message.");
+      busy = true; $("tfnext").textContent = "Sending";
+      try { const r = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...data, company: $("f_co").value, t: Date.now() - t0 }) });
+        const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw 0;
+        $("okh").textContent = "Thank you, " + data.name.split(" ")[0] + "."; $("okp").textContent = "Your message is with our team. We will reply to " + data.email + ", usually within two working days.";
+        document.getElementById("tf").classList.add("fin"); busy = false; return show(4);
+      } catch (e) { busy = false; $("tfnext").textContent = "Send message"; return err("Something went wrong. Please try again, or write to hello@nodefolds.com."); } }
+    show(at + 1); }
+  $("tfnext").addEventListener("click", next); $("tfback").addEventListener("click", () => show(Math.max(0, at - 1)));
+  document.querySelectorAll("#opts button").forEach(b => b.addEventListener("click", () => { data.topic = b.dataset.v; document.querySelectorAll("#opts button").forEach(x => x.classList.toggle("sel", x === b)); setTimeout(next, 260); }));
+  document.getElementById("tf").addEventListener("keydown", e => {
+    if (at === 2 && /^[a-d]$/i.test(e.key)) { const b = document.querySelectorAll("#opts button")["abcd".indexOf(e.key.toLowerCase())]; if (b) b.click(); return; }
+    if (e.key === "Enter" && !e.shiftKey && at < 4) { if (at === 3 && !(e.ctrlKey || e.metaKey)) return; e.preventDefault(); next(); } });
+  if (location.hash && data.topic) document.getElementById("tf").scrollIntoView({ block: "center" });
+  show(0);
+})();
 if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.08}); document.querySelectorAll(".rv").forEach((el, i) => { el.style.setProperty("--reveal-delay", Math.min(i * 60, 240) + "ms"); io.observe(el); }); } else document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
 document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", e.clientX - r.left + "px"); c.style.setProperty("--y", e.clientY - r.top + "px"); }));
 </script>
