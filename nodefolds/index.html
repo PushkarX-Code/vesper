@@ -190,6 +190,31 @@ footer .fine{max-width:820px;margin:0 0 30px;color:#77777e;font-size:13px;line-h
 footer a:hover{color:#fff}
 @media (prefers-reduced-motion:reduce){.grain{animation:none}.ln>span,.fade,.mark .q,.mark .gl{animation-duration:.01ms!important;animation-delay:0s!important}.rv{opacity:1;transform:none;transition:none}}
 
+
+/* what we build: the four folds */
+.folds{height:520vh}
+.folds .pin{display:grid;grid-template-columns:5fr 6fr;align-items:center;gap:64px;width:min(1360px,100% - 64px);margin:0 auto;overflow:visible}
+.fxs{position:relative;height:330px}.fx{position:absolute;inset:0}
+.fx h2{font-size:clamp(40px,4.8vw,70px)}
+.fn{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a1a1a6}
+.fn b{color:var(--accent);font-weight:600}
+.fticks i{width:60px}
+.fstage{position:relative;display:grid;place-items:center;aspect-ratio:1;width:min(100%,72svh);margin:0 auto}
+.fglow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,20,.45),transparent 70%);filter:blur(10px)}
+.fring{position:absolute;inset:2%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,150,90,.55) 80%,transparent 90%);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));opacity:.7}
+.fmark{position:relative;width:78%;overflow:visible;filter:drop-shadow(0 40px 80px rgba(0,0,0,.6))}
+.fq .fqi{transform-box:view-box;transform-origin:50% 50%}
+.fq .e{opacity:0}
+.flabels{position:absolute;inset:0;pointer-events:none}
+.fl{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;background:rgba(22,16,14,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 18px 40px rgba(0,0,0,.55);opacity:0}
+.fl i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.fl.l0{top:4%;left:-4%}.fl.l1{top:4%;right:-4%}.fl.l2{bottom:4%;right:-4%}.fl.l3{bottom:4%;left:-4%}
+@media (max-width:860px){
+  .folds .pin{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:10px;padding:84px 0 24px}
+  .fstage{order:-1;width:min(78vw,40svh)}.fxs{height:220px}.fx h2{font-size:34px}.fx .sub{font-size:16px;margin-top:10px}.fl{display:none}
+}
+@media (min-width:1700px){.folds .pin{width:min(1700px,100% - 160px);gap:96px}}
+
 /* Node Folds theme: ember */
 :root{--accent:#ff8a4c}
 .grad{background:linear-gradient(120deg,#fff 5%,#ffc8a6 45%,#ff6a1f 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -246,15 +271,22 @@ footer a:hover{color:#fff}
   <p id="words">One person with the right tools should be able to do what once took a studio, an agency or a whole company. We fold complex technology into simple products that anyone can own. That is Node Folds.</p>
 </div></div></section>
 
-<section class="feats" id="build"><div class="wrap">
-  <div class="eyebrow rv">What we build</div>
-  <h2 class="rv">Four folds.<br>One system.</h2>
-  <p class="sub rv">Everything we make fits together, like the four folds of our mark.</p>
-  <div class="grid g2">
-    <div class="card fold rv"><div class="n">01</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 3 2 5 3 6v3h8v-3c1-1 3-3 3-6a7 7 0 0 0-7-7z"/><path d="M9 22h6"/></svg></div><h3>Intelligence</h3><p>Personal AI that thinks, remembers and works for you. Private by design. Vesper is the first.</p></div>
-    <div class="card fold rv"><div class="n">02</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h3>Creation</h3><p>Tools that turn one person into a studio, for images, video, design and sound. It starts with Vesper Studio.</p></div>
-    <div class="card fold rv"><div class="n">03</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h3>Engine</h3><p>The technology underneath: AI that runs on your own hardware, private memory and agents. It already powers Vesper on Windows.</p></div>
-    <div class="card fold rv"><div class="n">04</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3>Devices</h3><p>In time, we plan to design hardware around personal AI, so your intelligence lives with you.</p></div>
+<section class="scene folds" id="build"><div class="pin">
+  <div class="ftext">
+    <div class="eyebrow">What we build</div>
+    <div class="fxs"><div class="fx m"><div class="fn"><b>01</b><span>Intelligence</span></div><h2>AI that knows you.</h2><p class="sub">Personal AI that thinks, remembers and works for you, on your own devices. Live today in Vesper.</p></div><div class="fx m"><div class="fn"><b>02</b><span>Creation</span></div><h2>A studio in one person.</h2><p class="sub">Images, video, design and sound from a single idea. It starts with Vesper Studio.</p></div><div class="fx m"><div class="fn"><b>03</b><span>Engine</span></div><h2>Power you own.</h2><p class="sub">AI that runs on your hardware, with private memory and agents. It already runs Vesper on Windows.</p></div><div class="fx m"><div class="fn"><b>04</b><span>Devices</span></div><h2>Intelligence you can hold.</h2><p class="sub">In time, we plan to design hardware around personal AI, so it lives with you.</p></div><div class="fx m"><div class="fn"><b>01 to 04</b><span>One system</span></div><h2>Four folds.<br><span class="grad">One system.</span></h2><p class="sub">Everything we make fits together, like the four folds of our mark.</p></div></div>
+    <div class="ticks fticks"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+  <div class="fstage">
+    <div class="fglow m" id="fglow"></div>
+    <div class="fring m" id="fring"></div>
+    <svg class="fmark m" id="fmark" viewBox="-8 -8 116 116" aria-hidden="true">
+      <defs><linearGradient id="fqEg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb27a"/><stop offset=".55" stop-color="#ff5a14"/><stop offset="1" stop-color="#c42a00"/></linearGradient>
+      <g id="fqE"><path d="M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z" fill="url(#fqEg)"/><path d="M8 27 27 8V24a3 3 0 0 1-3 3Z" fill="#ffd2b4"/></g>
+      <mask id="nfm2" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><rect x="-20" y="-20" width="140" height="140" fill="#fff"/><path d="M50 8C52 38 62 48 92 50C62 52 52 62 50 92C48 62 38 52 8 50C38 48 48 38 50 8Z" fill="#000"/></mask></defs>
+      <g mask="url(#nfm2)"><g class="fq" transform="rotate(0 50 50)"><g class="fqi"><use href="#nfq" class="w"/><use href="#fqE" class="e"/></g></g><g class="fq" transform="rotate(90 50 50)"><g class="fqi"><use href="#nfq" class="w"/><use href="#fqE" class="e"/></g></g><g class="fq" transform="rotate(180 50 50)"><g class="fqi"><use href="#nfq" class="w"/><use href="#fqE" class="e"/></g></g><g class="fq" transform="rotate(270 50 50)"><g class="fqi"><use href="#nfq" class="w"/><use href="#fqE" class="e"/></g></g></g>
+    </svg>
+    <div class="flabels"><span class="fl l0"><i></i>Intelligence</span><span class="fl l1"><i></i>Creation</span><span class="fl l2"><i></i>Engine</span><span class="fl l3"><i></i>Devices</span></div>
   </div>
 </div></section>
 
@@ -373,8 +405,8 @@ document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.datase
   const wp = $("#words"); wp.innerHTML = wp.textContent.split(" ").map(w => "<span>" + w + "</span>").join(" "); const words = [...wp.children];
   // cards spotlight
   $$(".card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", e.clientX - r.left + "px"); c.style.setProperty("--y", e.clientY - r.top + "px"); }));
-  const hero = $(".hero"), mani = $(".mani"), theater = $(".theater");
-  const tts = $$(".dtx"), rvs = $$(".rv");
+  const hero = $(".hero"), mani = $(".mani"), theater = $(".theater"), folds = $(".folds");
+  const tts = $$(".dtx"), rvs = $$(".rv"), fxs = $$(".fx"), fqs = $$(".fq .fqi"), fqe = $$(".fq .e"), fls = $$(".fl"), fts = $$(".fticks b");
   // smoothed values glide toward their targets, like a camera move
   const S = {}, T = {}; const k = RM ? 1 : .16;
   const sm = (key, target) => { T[key] = target; if (S[key] === undefined) S[key] = target; return S[key]; };
@@ -396,6 +428,7 @@ document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.datase
     if (RM) {
       // Keep the page readable without scroll-driven movement when motion is reduced.
       words.forEach(el => { el.style.opacity = 1; });
+      fxs.forEach((el, i) => { el.style.display = i === fxs.length - 1 ? "" : "none"; }); fqe.forEach(e => { e.style.opacity = 1; });
       return;
     }
     const vh = innerHeight, y = scrollY;
@@ -407,6 +440,22 @@ document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.datase
     $("#heroIn").style.opacity = 1 - clamp(h * 2.2);
     $("#beam").style.opacity = .7 + he * .6; $("#beam").style.transform = "translateX(-50%) scaleY(" + (1 + he * .5) + ")";
     $("#halo").style.transform = "scale(" + (1 + he * 1.6) + ")"; $("#halo").style.opacity = 1 - clamp(h * 1.3);
+    // what we build: each fold lifts out and lights up, then all four come together
+    { const r = folds.getBoundingClientRect(), fr = at(r.top, r.height, vh);
+      const fp = sm("folds", fr.p), fe = ease(sm("foldsIn", fr.enter)), n = 5, f = fp * (n - .35);
+      const D = [[-1,-1],[1,-1],[1,1],[-1,1]];
+      const all = ease(clamp((f - 3.55) / .5));
+      fxs.forEach((t, i) => { const d = f - i, dd = i === 0 ? Math.max(0, d) : (i === n - 1 ? Math.min(0, d) : d), a = Math.abs(dd), o = clamp(1 - (a - .3) / .2);
+        t.style.opacity = o * clamp(fe * 1.4); t.style.transform = "translateY(" + (-dd * 40) + "px)"; t.style.pointerEvents = o > .5 ? "auto" : "none"; });
+      fqs.forEach((g, i) => { const act = clamp(1 - Math.abs(f - i) / .75), lit = Math.max(act, all);
+        const out = act * (1 - all) * 7; g.style.transform = "translate(" + (D[i][0] * out) + "px," + (D[i][1] * out) + "px) scale(" + (1 + act * (1 - all) * .04) + ")";
+        g.style.opacity = .22 + .78 * Math.max(lit, 1 - fe);
+        fqe[i].style.opacity = lit; });
+      fls.forEach((l, i) => { const act = clamp(1 - Math.abs(f - i) / .6) * (1 - all), v = Math.max(act, all * .9); l.style.opacity = v; l.style.transform = "translateY(" + ((1 - v) * 12) + "px)"; });
+      fts.forEach((b, i) => b.style.transform = "scaleX(" + clamp(f - i + .5) + ")");
+      $("#fmark").style.transform = "scale(" + (.86 + fe * .14 + all * .04) + ") rotate(" + ((1 - fe) * -20 + all * 45) + "deg)";
+      $("#fring").style.transform = "rotate(" + (fp * 540) + "deg)"; $("#fglow").style.opacity = .35 + fe * .4 + all * .4;
+    }
     // principles: words light up as you read
     const mp = sm("mani", R[2].p), lit = mp * 1.15 * words.length;
     words.forEach((w, i) => w.style.opacity = .13 + .87 * clamp(lit - i));
