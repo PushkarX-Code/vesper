@@ -1,0 +1,30 @@
+<!doctype html><html><head><style>
+*{margin:0}html,body{background:transparent}
+.tile{position:relative;width:1024px;height:1024px;overflow:hidden;background:radial-gradient(78% 52% at 50% 112%,#ff8a2e 0%,#c43d0c 26%,#5a1606 48%,transparent 74%),radial-gradient(70% 50% at 50% -10%,#1d1714,transparent 70%),#080605}
+body.round .tile{border-radius:230px}
+body.round .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 3px 2px rgba(255,255,255,.35),inset 0 0 40px rgba(255,255,255,.10)}
+body.mark .tile{background:transparent}
+svg{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body>
+<div class="tile"><svg viewBox="0 0 100 100">
+ <defs>
+  <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fff6ea"/><stop offset="1" stop-color="#ffe2c4"/></linearGradient>
+  <filter id="ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.8" flood-color="#000" flood-opacity=".45"/></filter>
+  <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>
+ <g id="burst" transform="translate(50 50) scale(.88) translate(-50 -50)"></g>
+</svg></div>
+<script>
+if (location.hash) document.body.classList.add(location.hash.slice(1));
+const P = [[0, 30], [52, 22], [103, 27], [154, 19], [206, 26], [257, 21], [308, 24]];
+const C = [50, 51], gap = 6.4, w = 5.2;
+let glow = "", petals = "";
+for (const [a, L] of P) {
+  const y = C[1] - gap - L / 2;
+  const e = `<ellipse cx="${C[0]}" cy="${y}" rx="${w}" ry="${L / 2}" transform="rotate(${a} ${C[0]} ${C[1]})"/>`;
+  glow += e; petals += e.replace("<ellipse", `<ellipse fill="url(#pg)"`);
+}
+const mark = document.body.classList.contains("mark");
+document.getElementById("burst").innerHTML = (mark ? "" : `<g fill="#ff9a4a" opacity=".35" filter="url(#gl)">${glow}</g>`) + `<g ${mark ? "" : `filter="url(#ds)"`}>${petals}</g>`;
+window.DONE = true;
+</script></body></html>

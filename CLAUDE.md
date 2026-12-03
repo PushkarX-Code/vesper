@@ -9,6 +9,7 @@ Vesper is a single file PWA chat app (`index.html`) served by GitHub Pages from 
 - No dashes in written copy: no hyphens between words and no en or em dashes, in the app, README or images. Short, direct wording.
 - Neutral wording. No "roleplay" or "uncensored" wording anywhere. The owner wants Characters (custom personalities, shown as "Characters"; the code still calls them companions) and a hidden adult option, named neutrally: "Characters" and "Open conversation" (Settings, Personalize, More options; no pop up). The open option only removes disclaimers and allows mature themes for adults; never write prompts meant to defeat a provider's safety rules, and never allow sexual content involving minors.
 - Never commit or paste API keys.
+- Logos and app icons: always follow the `logo-design` skill (`.claude/skills/logo-design/SKILL.md`). Abstract 2D marks on rich tiles, no letters, no literal product symbols, no 3D renders; start with a 12 mark exploration sheet and polish only the one the owner picks.
 - Design: pure black, quiet, premium, Grok like feel but original. Accent blue `#6ea8ff`. The logo is five curved chrome blades around a star shaped opening: `icons/chrome/mark.webp` (3D), `icons/logo.svg` (flat), source in `design/logo/`.
 - Ships as a PWA (the owner cannot sideload APKs).
 - Screenshots for the README, stores or promos are never plain captures: always the edited, premium SaaS style art (dark backdrop, headline and short line of text, screen in a frame), like the README images from `docs/art/make-art.js`.
