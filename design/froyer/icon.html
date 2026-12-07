@@ -1,0 +1,24 @@
+<!doctype html><html><head><style>
+*{margin:0}html,body{background:transparent}
+.tile{position:relative;width:1024px;height:1024px;overflow:hidden;background:radial-gradient(80% 50% at 50% 112%,#6f8cff 0%,#3247d0 24%,#111a5e 46%,transparent 74%),radial-gradient(80% 55% at 50% -15%,#1b1c26,transparent 70%),#07070a}
+body.round .tile{border-radius:235px}
+body.round .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 3px 2px rgba(255,255,255,.32),inset 0 0 0 2px rgba(255,255,255,.05)}
+body.mark .tile{background:transparent}
+svg{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body>
+<div class="tile"><svg viewBox="0 0 100 100">
+ <defs>
+  <linearGradient id="w" gradientUnits="userSpaceOnUse" x1="0" y1="22" x2="0" y2="64"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e8f6"/></linearGradient>
+  <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="36" y1="36" x2="78" y2="78"><stop offset="0" stop-color="#abc4ff"/><stop offset="1" stop-color="#4f6dff"/></linearGradient>
+  <filter id="ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.3" flood-color="#000" flood-opacity=".5"/></filter>
+ </defs>
+ <g id="m" fill="none" stroke-width="11">
+  <path d="M62 28H37A9 9 0 0 0 28 37V54A4 4 0 0 0 32 58H46" stroke="url(#w)"/>
+  <path d="M38 72H63A9 9 0 0 0 72 63V46A4 4 0 0 0 68 42H54" stroke="url(#a)"/>
+ </g>
+</svg></div>
+<script>
+if (location.hash) document.body.classList.add(location.hash.slice(1));
+if (!document.body.classList.contains("mark")) document.getElementById("m").setAttribute("filter", "url(#ds)");
+window.DONE = true;
+</script></body></html>
