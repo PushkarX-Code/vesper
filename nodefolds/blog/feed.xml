@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Node Folds Blog</title>
+<link>https://nodefolds.com/blog</link>
+<atom:link href="https://nodefolds.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Ideas, guides and news from Node Folds.</description>
+<language>en</language>
+<lastBuildDate>Sun, 13 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item><title>One person, the power of a team</title><link>https://nodefolds.com/blog/one-person-power-of-a-team</link><guid>https://nodefolds.com/blog/one-person-power-of-a-team</guid><pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate><category>Company</category><description>Why Node Folds builds technology for one person, what folding complex tools means, and how we plan to earn a living without ads or selling data.</description></item>
+<item><title>How to run AI on your own Windows PC</title><link>https://nodefolds.com/blog/run-ai-on-your-own-pc</link><guid>https://nodefolds.com/blog/run-ai-on-your-own-pc</guid><pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate><category>Guides</category><description>Read two numbers in Task Manager and pick a local AI model that fits your PC. Real model sizes, what Q4 means, and the easiest way to start.</description></item>
+<item><title>Where your AI chats actually go</title><link>https://nodefolds.com/blog/where-your-ai-chats-go</link><guid>https://nodefolds.com/blog/where-your-ai-chats-go</guid><pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate><category>Privacy</category><description>There are only three places an AI chat can live. Learn what each means for your privacy and how to choose where every conversation belongs.</description></item>
+<item><title>What an API key is, and how to keep yours safe</title><link>https://nodefolds.com/blog/keep-your-api-key-safe</link><guid>https://nodefolds.com/blog/keep-your-api-key-safe</guid><pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate><category>Guides</category><description>A plain guide to AI API keys: what they are, why apps ask for one, how to get a free key, and seven rules that keep it safe.</description></item>
+</channel>
+</rss>

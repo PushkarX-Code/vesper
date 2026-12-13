@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Run AI on your own Windows PC: RAM, VRAM and models · Node Folds</title>
+<meta name="description" content="Read two numbers in Task Manager and pick a local AI model that fits your PC. Real model sizes, what Q4 means, and the easiest way to start.">
+<link rel="canonical" href="https://nodefolds.com/blog/run-ai-on-your-own-pc">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/nf-icon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/img/nf-icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/img/nf-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/nf-icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="Node Folds Blog" href="https://nodefolds.com/blog/feed.xml">
+<meta name="theme-color" content="#000000">
+<meta property="og:site_name" content="Node Folds">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Run AI on your own Windows PC: RAM, VRAM and models · Node Folds">
+<meta property="og:description" content="Read two numbers in Task Manager and pick a local AI model that fits your PC. Real model sizes, what Q4 means, and the easiest way to start.">
+<meta property="og:url" content="https://nodefolds.com/blog/run-ai-on-your-own-pc">
+<meta property="og:image" content="https://nodefolds.com/img/blog/run-ai-on-your-own-pc-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@nodefolds">
+<meta name="twitter:title" content="Run AI on your own Windows PC: RAM, VRAM and models · Node Folds">
+<meta name="twitter:description" content="Read two numbers in Task Manager and pick a local AI model that fits your PC. Real model sizes, what Q4 means, and the easiest way to start.">
+<meta name="twitter:image" content="https://nodefolds.com/img/blog/run-ai-on-your-own-pc-og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to run AI on your own Windows PC","description":"Read two numbers in Task Manager and pick a local AI model that fits your PC. Real model sizes, what Q4 means, and the easiest way to start.","image":["https://nodefolds.com/img/blog/run-ai-on-your-own-pc-og.jpg"],"datePublished":"2026-12-13","dateModified":"2026-12-13","articleSection":"Guides","author":{"@type":"Organization","name":"Node Folds","url":"https://nodefolds.com/","logo":{"@type":"ImageObject","url":"https://nodefolds.com/img/nf-icon-512.png"}},"publisher":{"@type":"Organization","name":"Node Folds","url":"https://nodefolds.com/","logo":{"@type":"ImageObject","url":"https://nodefolds.com/img/nf-icon-512.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://nodefolds.com/blog/run-ai-on-your-own-pc"},"url":"https://nodefolds.com/blog/run-ai-on-your-own-pc","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Node Folds","item":"https://nodefolds.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nodefolds.com/blog"},{"@type":"ListItem","position":3,"name":"How to run AI on your own Windows PC","item":"https://nodefolds.com/blog/run-ai-on-your-own-pc"}]}</script>
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:section" content="Guides">
+<link rel="preload" href="/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="/"><img src="/img/nodefolds-mark-white.svg" alt="" width="24" height="24"><span>Node Folds</span></a><nav class="toplinks" aria-label="Main"><a class="hide-s" href="/">Company</a><a class="hide-s" href="/vesper">Vesper</a><a href="/blog" aria-current="page">Blog</a><a class="hide-s" href="/support">Support</a><a class="btn w" href="/vesper">Explore Vesper</a></nav></div></header>
+<main>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/blog">Blog</a><span aria-hidden="true">/</span><span>Guides</span></nav></div>
+<article>
+<header class="wrap ahead"><span class="cat">Guides</span><h1>How to run AI on your own Windows PC</h1><p class="dek">Two numbers in Task Manager tell you which model your PC can run. Here is how to read them, and what to install.</p><div class="ameta"><span>By Node Folds</span><i></i><time datetime="2026-12-13">December 13, 2026</time><i></i><span>5 min read</span></div></header>
+<div class="wrap"><figure class="cover" style="margin-top:0"><img src="/img/blog/run-ai-on-your-own-pc.webp" alt="Vesper for Windows showing models recommended for a PC with 32 GB of memory and a 12 GB graphics card" width="1200" height="630" fetchpriority="high"></figure></div>
+<div class="wrap"><div class="body">
+<p>You can run a capable AI model on an ordinary Windows PC today, with no subscription and no internet connection once it is downloaded. Everything you type stays on the computer. The only real question is which model your hardware can carry, and that comes down to two numbers you can read in under a minute.</p>
+
+<h2>Why run AI on your own computer</h2>
+
+<p>Cloud AI is convenient, but every message travels to someone else's server. A local model changes three things:</p>
+
+<ul>
+<li><strong>Privacy.</strong> Your prompts, files and replies never leave the PC. This is the right place for anything personal: health questions, money, client work, private writing.</li>
+<li><strong>No limits.</strong> There is no daily message cap and no rate limit. The model is yours to use as much as you like.</li>
+<li><strong>Works offline.</strong> Once the model file is on your disk, it runs on a plane, in a cabin, or when a provider has an outage.</li>
+</ul>
+
+<p>The tradeoff is honest: the very largest cloud models are still smarter than anything a home PC can run, and a local model is only as fast as your hardware. For everyday writing, brainstorming, summaries and questions, a well chosen local model is more than enough.</p>
+
+<h2>Step 1: read your two numbers</h2>
+
+<p>On Windows, press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> to open Task Manager, then open the <strong>Performance</strong> tab.</p>
+
+<ul>
+<li><strong>Memory</strong> shows your system RAM, for example 16 GB or 32 GB.</li>
+<li><strong>GPU</strong> shows your graphics card. Look for <strong>Dedicated GPU memory</strong>, which is your VRAM, for example 8 GB or 12 GB. If you only see shared memory, your PC uses integrated graphics, and the model will run on the processor instead.</li>
+</ul>
+
+<p>VRAM matters most for speed. A model that fits entirely in VRAM runs on the graphics card and replies quickly. A model that does not fit runs on the processor using system RAM. It still works, just more slowly.</p>
+
+<h2>Step 2: match a model to your memory</h2>
+
+<p>Local models are usually shared as GGUF files, a format built for running models on ordinary computers. The size of the file is roughly how much memory the model needs. Here are real download sizes for popular models at the common Q4 quality level:</p>
+
+<table class="table">
+<thead><tr><th>Model</th><th>Download</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Llama 3.2 3B</td><td>about 2 GB</td><td>Quick, simple chats on almost any PC</td></tr>
+<tr><td>Gemma 3 4B</td><td>about 2.5 GB</td><td>Small and well rounded</td></tr>
+<tr><td>Qwen 3 8B</td><td>about 5 GB</td><td>A strong everyday all rounder</td></tr>
+<tr><td>Gemma 3 12B</td><td>about 7.3 GB</td><td>Natural writing and long chats</td></tr>
+<tr><td>Qwen 3 14B</td><td>about 9 GB</td><td>Careful answers with good detail</td></tr>
+<tr><td>GPT OSS 20B</td><td>about 12.1 GB</td><td>Strong reasoning</td></tr>
+<tr><td>Gemma 3 27B</td><td>about 16.5 GB</td><td>Excellent writing and memory for details</td></tr>
+<tr><td>Qwen 3 30B A3B</td><td>about 18.6 GB</td><td>Very capable, and fast for its size</td></tr>
+</tbody>
+</table>
+
+<p>A simple rule of thumb, the same one Vesper uses to recommend a model:</p>
+
+<ul>
+<li><strong>On the graphics card:</strong> pick a model whose file is no bigger than about 85% of your VRAM. With 12 GB of VRAM, models up to about 10 GB run fully on the card.</li>
+<li><strong>On the processor:</strong> pick a model no bigger than about half your system RAM, so Windows and your other apps still have room. With 32 GB of RAM, that is up to about 16 GB.</li>
+</ul>
+
+<p>So a laptop with 16 GB of RAM and no dedicated graphics card is comfortable with an 8B model. A desktop with a 12 GB graphics card runs a 14B model at full speed. With 32 GB of RAM you can also try a 20B model on the processor, if you are happy to wait a little longer for each reply.</p>
+
+<div class="note"><b>Why the 30B model is fast</b><p>Qwen 3 30B A3B is a mixture of experts model. It holds 30 billion parameters, but only about 3 billion are active for each word it writes. It needs the memory of a big model but answers at a speed closer to a small one, which makes it a great choice on PCs with plenty of RAM.</p></div>
+
+<h2>What Q4 means</h2>
+
+<p>Model files come in quality levels with names like Q4, Q5 and Q8. The number is roughly how many bits store each part of the model. Fewer bits mean a smaller file and lower memory use, with a small loss in quality. Q4 is the popular middle ground: under a third of the original size, with answers most people cannot tell apart from the full model in everyday use. If you have memory to spare, a higher quality level of the same model is a gentle upgrade. A larger model at Q4 is usually a bigger upgrade than a small model at Q8.</p>
+
+<h2>Step 3: install and run it</h2>
+
+<p>There are a few good ways to run a local model on Windows.</p>
+
+<h3>The simplest way: Vesper for Windows</h3>
+
+<p>The <a href="/vesper">Vesper</a> Windows app reads your RAM and graphics card for you, recommends the model that fits best, and downloads it with one click. It then starts a bundled engine on your PC, tries your graphics card first and falls back to the processor if needed. There is no terminal and nothing to configure. Downloads come straight from Hugging Face and pick up where they left off if interrupted, and once a model is on your PC, chats with it never leave the computer.</p>
+
+<h3>If you already use other tools</h3>
+
+<p>Ollama, LM Studio and llama.cpp are popular free tools that run the same kind of models and expose them on your own computer. Vesper can connect to any of them as a local model, so you can keep the engine you like and still use one app for local and cloud models side by side.</p>
+
+<h2>Tips for a good experience</h2>
+
+<ul>
+<li><strong>Close heavy apps</strong> such as games and video editors while the model loads. They compete for the same memory.</li>
+<li><strong>Start smaller than you think.</strong> A fast 8B model you enjoy using beats a slow 27B model you avoid.</li>
+<li><strong>Leave disk space.</strong> Model files are large. Keep a few extra gigabytes free beyond the download size.</li>
+<li><strong>Use local for personal things.</strong> Keep a cloud model for the hardest questions and a local one for anything private.</li>
+</ul>
+
+<h2>The short version</h2>
+
+<p>Open Task Manager, note your RAM and VRAM, and pick a model that fits in about 85% of your VRAM or half your RAM. For most PCs today that means an 8B to 14B model, which handles everyday work well and keeps every word on your own machine. If you would rather skip the arithmetic, <a href="/vesper#download">Vesper for Windows</a> does it for you.</p>
+</div>
+<div class="share"><span>Found this useful? Pass it on.</span><button class="btn g" type="button" id="copy">Copy link</button><a class="btn g" href="https://x.com/intent/post?text=How%20to%20run%20AI%20on%20your%20own%20Windows%20PC&amp;url=https%3A%2F%2Fnodefolds.com%2Fblog%2Frun-ai-on-your-own-pc" target="_blank" rel="noopener">Share on X</a></div></div>
+</article>
+<section class="wrap more" aria-labelledby="more"><div class="sec-h"><h2 id="more">Keep reading</h2><a class="date" href="/blog">All articles</a></div><div class="tiles" style="margin-bottom:0"><a class="tile" href="/blog/where-your-ai-chats-go"><div class="timg"><img src="/img/blog/where-your-ai-chats-go.webp" alt="A Vesper chat with the details panel showing where the model runs and how many tokens were sent" width="1200" height="630" loading="lazy"></div><div class="ttxt"><span class="cat">Privacy</span><h3>Where your AI chats actually go</h3><p>There are only three places an AI conversation can live. Knowing them makes every privacy policy easier to read.</p><span class="date"><time datetime="2026-12-13">December 13, 2026</time></span></div></a><a class="tile" href="/blog/keep-your-api-key-safe"><div class="timg"><img src="/img/blog/keep-your-api-key-safe.webp" alt="A provider key saved on this device, shown as a quiet card on a dark backdrop" width="1200" height="630" loading="lazy"></div><div class="ttxt"><span class="cat">Guides</span><h3>What an API key is, and how to keep yours safe</h3><p>A key lets an app use an AI provider as you. Here is what that means, and seven habits that keep it safe.</p><span class="date"><time datetime="2026-12-13">December 13, 2026</time></span></div></a></div></section>
+<section class="wrap"><div class="cta"><h2>An AI you <span class="grad">can trust.</span></h2><p>Vesper puts the best free AI models in one private app, with no account. On Windows, it runs models on your own PC.</p><div class="row"><a class="btn w" href="/vesper">Explore Vesper</a><a class="btn g" href="https://vesper.nodefolds.com" rel="noopener">Open in browser</a></div></div></section>
+</main>
+<script>document.getElementById("copy").onclick=e=>{navigator.clipboard.writeText(location.origin+location.pathname).then(()=>{e.target.textContent="Link copied";setTimeout(()=>e.target.textContent="Copy link",1800)})};</script>
+<footer class="foot"><div class="wrap"><span>Copyright © 2026 Node Folds. All rights reserved.</span><nav aria-label="Company"><a href="/">Node Folds</a><a href="/vesper">Vesper</a><a href="/blog">Blog</a><a href="/blog/feed.xml">RSS</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
+</body>
+</html>

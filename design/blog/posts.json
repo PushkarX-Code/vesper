@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "one-person-power-of-a-team",
+    "title": "One person, the power of a team",
+    "seoTitle": "One person, the power of a team",
+    "description": "Why Node Folds builds technology for one person, what folding complex tools means, and how we plan to earn a living without ads or selling data.",
+    "dek": "Why Node Folds exists, what we mean by folding, and the promises we built the company around.",
+    "category": "Company",
+    "date": "2026-12-13",
+    "featured": true,
+    "cover": "fold",
+    "alt": "The Node Folds mark, four ember folds around a star shaped opening"
+  },
+  {
+    "slug": "run-ai-on-your-own-pc",
+    "title": "How to run AI on your own Windows PC",
+    "seoTitle": "Run AI on your own Windows PC: RAM, VRAM and models",
+    "description": "Read two numbers in Task Manager and pick a local AI model that fits your PC. Real model sizes, what Q4 means, and the easiest way to start.",
+    "dek": "Two numbers in Task Manager tell you which model your PC can run. Here is how to read them, and what to install.",
+    "category": "Guides",
+    "date": "2026-12-13",
+    "cover": "pc",
+    "alt": "Vesper for Windows showing models recommended for a PC with 32 GB of memory and a 12 GB graphics card"
+  },
+  {
+    "slug": "where-your-ai-chats-go",
+    "title": "Where your AI chats actually go",
+    "seoTitle": "Where your AI chats actually go",
+    "description": "There are only three places an AI chat can live. Learn what each means for your privacy and how to choose where every conversation belongs.",
+    "dek": "There are only three places an AI conversation can live. Knowing them makes every privacy policy easier to read.",
+    "category": "Privacy",
+    "date": "2026-12-13",
+    "cover": "details",
+    "alt": "A Vesper chat with the details panel showing where the model runs and how many tokens were sent"
+  },
+  {
+    "slug": "keep-your-api-key-safe",
+    "title": "What an API key is, and how to keep yours safe",
+    "seoTitle": "What an AI API key is, and how to keep yours safe",
+    "description": "A plain guide to AI API keys: what they are, why apps ask for one, how to get a free key, and seven rules that keep it safe.",
+    "dek": "A key lets an app use an AI provider as you. Here is what that means, and seven habits that keep it safe.",
+    "category": "Guides",
+    "date": "2026-12-13",
+    "cover": "key",
+    "alt": "A provider key saved on this device, shown as a quiet card on a dark backdrop"
+  }
+]

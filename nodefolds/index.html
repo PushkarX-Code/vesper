@@ -243,6 +243,17 @@ footer a:hover{color:#fff}
 .card .when{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
 .dtx .btn{margin-top:28px}
 @media (max-width:860px){.ngrid .card.full{grid-column:auto}}
+/* from the blog */
+.posts{padding:12vh 0 4vh}
+.pposts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
+@media (max-width:900px){.pposts{grid-template-columns:1fr 1fr}}@media (max-width:600px){.pposts{grid-template-columns:1fr}}
+.ppost{display:flex;flex-direction:column;padding:12px 12px 26px;border-radius:26px;background:#0c0c0f;box-shadow:inset 0 0 0 1px var(--line);transition:transform .5s var(--ease),box-shadow .3s}
+.ppost:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 24px 50px rgba(0,0,0,.5)}
+.ppost .pimg{aspect-ratio:1200/630;border-radius:16px;overflow:hidden;margin-bottom:22px}.ppost .pimg img{width:100%;height:100%;object-fit:cover}
+.ppost .when,.ppost h3,.ppost p{margin-left:14px;margin-right:14px}
+.ppost .when{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.ppost h3{margin-top:0;margin-bottom:8px;font-size:21px;font-weight:600;letter-spacing:-.025em;line-height:1.22}
+.ppost p{margin-top:0;margin-bottom:0;color:var(--muted);font-size:15.5px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -260,7 +271,7 @@ footer a:hover{color:#fff}
 
 <nav class="nav">
   <a class="brand" href="#top"><img src="img/nodefolds-mark-white.svg" alt="">Node Folds</a>
-  <div class="links"><a href="#mission">Mission</a><a href="#build">What we build</a><a href="#products">Products</a><a href="#model">How we work</a><a href="#roadmap">Roadmap</a></div>
+  <div class="links"><a href="#mission">Mission</a><a href="#build">What we build</a><a href="#products">Products</a><a href="#model">How we work</a><a href="#roadmap">Roadmap</a><a href="blog">Blog</a></div>
   <a class="btn w" href="vesper">Explore Vesper</a>
 </nav>
 
@@ -359,6 +370,16 @@ footer a:hover{color:#fff}
   </div>
 </div></section>
 
+<!-- blog:start -->
+<section class="posts" id="blog"><div class="wrap">
+  <div class="eyebrow rv">From the blog</div>
+  <h2 class="rv">Ideas worth<br>reading.</h2>
+  <p class="sub rv">How we think about private AI, and guides you can use today.</p>
+  <div class="pposts"><a class="ppost rv" href="blog/one-person-power-of-a-team"><div class="pimg"><img src="img/blog/one-person-power-of-a-team.webp" alt="The Node Folds mark, four ember folds around a star shaped opening" width="1200" height="630" loading="lazy"></div><span class="when">Company</span><h3>One person, the power of a team</h3><p>Why Node Folds exists, what we mean by folding, and the promises we built the company around.</p></a><a class="ppost rv" href="blog/run-ai-on-your-own-pc"><div class="pimg"><img src="img/blog/run-ai-on-your-own-pc.webp" alt="Vesper for Windows showing models recommended for a PC with 32 GB of memory and a 12 GB graphics card" width="1200" height="630" loading="lazy"></div><span class="when">Guides</span><h3>How to run AI on your own Windows PC</h3><p>Two numbers in Task Manager tell you which model your PC can run. Here is how to read them, and what to install.</p></a><a class="ppost rv" href="blog/where-your-ai-chats-go"><div class="pimg"><img src="img/blog/where-your-ai-chats-go.webp" alt="A Vesper chat with the details panel showing where the model runs and how many tokens were sent" width="1200" height="630" loading="lazy"></div><span class="when">Privacy</span><h3>Where your AI chats actually go</h3><p>There are only three places an AI conversation can live. Knowing them makes every privacy policy easier to read.</p></a></div>
+  <div class="ctas rv" style="margin-top:34px;justify-content:flex-start"><a class="btn g" href="blog">Read the blog</a></div>
+</div></section>
+<!-- blog:end -->
+
 <section class="end" id="contact"><div class="wrap">
   <h2 class="rv">Build what is next<br><span class="grad">with us.</span></h2>
   <p class="sub rv" style="margin:20px auto 0">Node Folds is independent. Partners, builders and people who believe in the mission, we would love to hear from you.</p>
@@ -372,7 +393,7 @@ footer a:hover{color:#fff}
     <div class="dir">
       <div><h4>Company</h4><a href="#mission">Our mission</a><a href="#build">What we build</a><a href="#model">How we work</a><a href="#roadmap">Roadmap</a></div>
       <div><h4>Products</h4><a href="vesper">Vesper</a><a data-link="windows">Vesper for Windows</a><a href="vesper#studio">Vesper Studio</a><a data-link="web">Open Vesper</a></div>
-      <div><h4>Resources</h4><a href="vesper#download">Downloads</a><a data-link="github">GitHub repository</a><a data-link="web">Guides and resources</a></div>
+      <div><h4>Resources</h4><a href="blog">Blog</a><a href="vesper#download">Downloads</a><a data-link="github">GitHub repository</a><a data-link="web">Guides and resources</a></div>
       <div><h4>Support</h4><a href="support">Contact support</a><a href="support#report">Report a problem</a><a data-link="kofi">Support our work</a></div>
       <div><h4>Node Folds</h4><a href="contact">Contact us</a><a href="contact#business">Business enquiries</a><a data-link="privacy">Privacy policy</a><a data-link="terms">Terms of use</a></div>
     </div>
