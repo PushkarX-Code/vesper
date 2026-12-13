@@ -1,0 +1,56 @@
+<p>Many AI apps, including Vesper, ask you to paste in an API key. If you have never used one, it can feel like a technical hurdle, or a risk. It is neither, once you know what a key is and a few simple rules for keeping it safe.</p>
+
+<h2>What an API key is</h2>
+
+<p>An API key is a long secret code that lets an app use an AI provider's models on your behalf. Think of it as a building pass. The provider gives it to you when you create an account, and any app holding that pass can send requests to the provider as you.</p>
+
+<p>That is why a key matters. Whatever is done with your key counts as you: it uses your free allowance, and on a paid plan, your money. A key is effectively a password, and it deserves the same care.</p>
+
+<h2>Why apps ask for your own key</h2>
+
+<p>An app can work in one of two ways. It can run every request through its own account and its own servers, which usually means a subscription and your chats passing through the company. Or it can let you bring your own key, so requests go from your device directly to the provider you picked.</p>
+
+<p>Bringing your own key has real benefits:</p>
+
+<ul>
+<li><strong>Free access.</strong> Several providers offer free plans with daily or monthly allowances. With your own key, you use those allowances directly, with no subscription in between.</li>
+<li><strong>Fewer middlemen.</strong> Your prompts go to the provider, not through the app company as well.</li>
+<li><strong>Control.</strong> You can see your usage on the provider's dashboard, set limits, and revoke access at any time.</li>
+</ul>
+
+<h2>How to get a key</h2>
+
+<p>The steps are almost the same everywhere. Using OpenRouter as an example:</p>
+
+<ol>
+<li>Go to the provider's website and create a free account.</li>
+<li>Open the section called Keys or API Keys.</li>
+<li>Create a new key and give it a name you will recognize, such as the app you will use it with.</li>
+<li>Copy the key and paste it into the app. Many providers show the full key only once, so paste it right away.</li>
+</ol>
+
+<p>Free allowances change over time and differ by provider, so check the provider's pricing page for the current limits. Groq, Cerebras, Google Gemini and Mistral all follow the same pattern from their own dashboards.</p>
+
+<h2>Seven rules for keeping a key safe</h2>
+
+<ol>
+<li><strong>Never post it publicly.</strong> Not in a screenshot, a forum post, a support ticket, a chat with an AI, or a code repository. Automated bots scan public sites for leaked keys within minutes.</li>
+<li><strong>One key per app.</strong> If something goes wrong, you can revoke that single key without breaking everything else.</li>
+<li><strong>Name your keys.</strong> A key called "Vesper laptop" is easy to find and revoke later. A key called "key 3" is not.</li>
+<li><strong>Set a spending limit</strong> if you add payment details. Most providers let you cap spending per key or per month, so a leak cannot run up a large bill.</li>
+<li><strong>Do not save keys on shared computers.</strong> An app that stores your key on the device means anyone using that device profile may be able to use it.</li>
+<li><strong>Check your usage now and then.</strong> Unfamiliar activity on the provider's dashboard is the earliest sign of a leak.</li>
+<li><strong>Revoke and replace if in doubt.</strong> Creating a new key takes a minute. If you think a key was exposed, delete it on the provider's dashboard and paste a fresh one into the app.</li>
+</ol>
+
+<div class="note"><b>Leaked a key?</b><p>Do not wait. Open the provider's dashboard, delete the key, then create a new one. Deleting it stops it working everywhere at once. Then check recent usage and, if you have a payment method on file, contact the provider about any charges you did not make.</p></div>
+
+<h2>How Vesper stores your key</h2>
+
+<p>In <a href="/vesper">Vesper</a>, your key is saved on your device, in the app on that computer or in that browser. It is sent only to the provider it belongs to, as the credential for your requests. There is no Vesper account and no Vesper server, so Node Folds never receives or stores it. You can remove a key at any time in Settings, under Providers.</p>
+
+<p>Because the key lives on your device, the device's security is the key's security. Use a screen lock, keep your browser and system updated, and remove keys from any device you are giving away or no longer use. You can read more about what stays on your device in <a href="/blog/where-your-ai-chats-go">where your AI chats go</a>.</p>
+
+<h2>The short version</h2>
+
+<p>An API key is a password that lets an app use an AI provider as you. Create one key per app, give it a clear name, set a spending limit if you pay, never share it, and revoke it the moment you are unsure. With those habits, bringing your own key is one of the safest and cheapest ways to use the best AI models.</p>

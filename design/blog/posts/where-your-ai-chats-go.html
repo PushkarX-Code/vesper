@@ -1,0 +1,65 @@
+<p>When you press send in an AI app, your message goes somewhere. Most apps do not say where, and most people never ask. It is worth knowing, because the answer decides who can read what you wrote, how long they keep it, and what they are allowed to do with it.</p>
+
+<p>There are only three places a chat can live. Once you know them, you can read any AI app's privacy policy in a few minutes and choose where each conversation belongs.</p>
+
+<h2>Place 1: the app company's servers</h2>
+
+<p>Most AI apps keep your conversations in an account on their own servers. That is how your history appears on every device you sign in to. It is convenient, and it also means the company holds a copy of everything you have typed, under its own retention rules.</p>
+
+<p>Questions worth asking about any app that works this way:</p>
+
+<ul>
+<li>How long are chats kept, and does deleting a chat delete it everywhere, including backups?</li>
+<li>Are conversations used to train future models, and is that on by default?</li>
+<li>Can staff or contractors read conversations, for example during safety reviews?</li>
+</ul>
+
+<p>None of these is automatically bad. But the answers should be easy to find, and you should know them before you paste in a contract or a medical report.</p>
+
+<h2>Place 2: the AI provider</h2>
+
+<p>Every reply from a cloud model is generated on the provider's hardware, so your prompt always reaches the provider for that request. Some apps are the provider. Others, including Vesper, send your request to a provider you choose, such as OpenRouter, Groq, Cerebras, Google Gemini or Mistral.</p>
+
+<p>The provider receives your prompt, the earlier messages in that conversation that give it context, and any image or file you attach. It processes them under its own terms. Those terms differ between providers, and sometimes between a provider's free and paid plans. Some free plans may use prompts to improve their models. Many providers let you change data settings in your account dashboard, so it is worth a look when you create a key.</p>
+
+<div class="note"><b>A good habit</b><p>Before you send something sensitive to a cloud model, open the provider's privacy page once and check two things: whether prompts are used for training, and how long they are retained. It takes two minutes and you only need to do it once per provider.</p></div>
+
+<h2>Place 3: your own device</h2>
+
+<p>The third place is the one you control. A chat can be stored only on your device, and a model can run only on your device. These are separate ideas, and the difference matters.</p>
+
+<ul>
+<li><strong>Stored on your device</strong> means your history is saved in the app or browser on that computer, not on a company server. Nobody else holds a copy of the history. But if you use a cloud model, each message is still sent to that provider to get a reply.</li>
+<li><strong>Run on your device</strong> means the model itself is on your computer. Your prompt never leaves the machine at all. This is the most private option there is, and on a modern PC it is practical. Our guide to <a href="/blog/run-ai-on-your-own-pc">running AI on your own Windows PC</a> shows how to pick a model that fits.</li>
+</ul>
+
+<h2>How Vesper handles your chats</h2>
+
+<p>We built <a href="/vesper">Vesper</a> so that the honest answer to where your chats go is short:</p>
+
+<ul>
+<li><strong>No account and no Vesper chat server.</strong> Your chats, memory, Characters, settings and API keys are saved on your device. We do not have a copy, so we cannot read, sell or lose it.</li>
+<li><strong>Cloud models go direct.</strong> When you choose a cloud provider, the request goes from your device straight to that provider, using your own key. It does not pass through Node Folds.</li>
+<li><strong>Local models stay local.</strong> In the Windows app, a model you download runs entirely on your PC. Nothing you type in those chats leaves the computer.</li>
+<li><strong>Private chats leave no trace in Vesper.</strong> They are not saved to your history or memory. If you use a cloud model, the provider still receives the messages it needs to reply, so its rules still apply.</li>
+</ul>
+
+<p>Storing data on your device also comes with responsibility. Anyone who can use your computer or browser profile may be able to open the app. Use a device lock, keep your system updated, and export anything you want to keep before clearing browser data. Our <a href="/privacy">privacy policy</a> covers every data path in full.</p>
+
+<h2>Choosing where each chat belongs</h2>
+
+<p>You do not need to treat every conversation the same way. A practical split looks like this:</p>
+
+<table class="table">
+<thead><tr><th>What you are doing</th><th>Good fit</th></tr></thead>
+<tbody>
+<tr><td>Brainstorming, public research, writing posts</td><td>Any cloud model you trust</td></tr>
+<tr><td>Work documents, client details, drafts</td><td>A provider whose data terms you have checked, or a local model</td></tr>
+<tr><td>Health, money, relationships, anything personal</td><td>A local model on your own computer</td></tr>
+<tr><td>Passwords, API keys, ID numbers</td><td>Nowhere. Never paste these into any chat</td></tr>
+</tbody>
+</table>
+
+<h2>The short version</h2>
+
+<p>A chat can live with the app company, with the AI provider, or with you. Ask an app which of the three it uses, check the provider's data terms once, and keep your most personal conversations on a model that runs on your own computer. Privacy is not one setting. It is knowing where your words go, and choosing.</p>

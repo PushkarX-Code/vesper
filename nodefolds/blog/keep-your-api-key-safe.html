@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What an AI API key is, and how to keep yours safe · Node Folds</title>
+<meta name="description" content="A plain guide to AI API keys: what they are, why apps ask for one, how to get a free key, and seven rules that keep it safe.">
+<link rel="canonical" href="https://nodefolds.com/blog/keep-your-api-key-safe">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/nf-icon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/img/nf-icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/img/nf-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/nf-icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="Node Folds Blog" href="https://nodefolds.com/blog/feed.xml">
+<meta name="theme-color" content="#000000">
+<meta property="og:site_name" content="Node Folds">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What an AI API key is, and how to keep yours safe · Node Folds">
+<meta property="og:description" content="A plain guide to AI API keys: what they are, why apps ask for one, how to get a free key, and seven rules that keep it safe.">
+<meta property="og:url" content="https://nodefolds.com/blog/keep-your-api-key-safe">
+<meta property="og:image" content="https://nodefolds.com/img/blog/keep-your-api-key-safe-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@nodefolds">
+<meta name="twitter:title" content="What an AI API key is, and how to keep yours safe · Node Folds">
+<meta name="twitter:description" content="A plain guide to AI API keys: what they are, why apps ask for one, how to get a free key, and seven rules that keep it safe.">
+<meta name="twitter:image" content="https://nodefolds.com/img/blog/keep-your-api-key-safe-og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What an API key is, and how to keep yours safe","description":"A plain guide to AI API keys: what they are, why apps ask for one, how to get a free key, and seven rules that keep it safe.","image":["https://nodefolds.com/img/blog/keep-your-api-key-safe-og.jpg"],"datePublished":"2026-12-13","dateModified":"2026-12-13","articleSection":"Guides","author":{"@type":"Organization","name":"Node Folds","url":"https://nodefolds.com/","logo":{"@type":"ImageObject","url":"https://nodefolds.com/img/nf-icon-512.png"}},"publisher":{"@type":"Organization","name":"Node Folds","url":"https://nodefolds.com/","logo":{"@type":"ImageObject","url":"https://nodefolds.com/img/nf-icon-512.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://nodefolds.com/blog/keep-your-api-key-safe"},"url":"https://nodefolds.com/blog/keep-your-api-key-safe","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Node Folds","item":"https://nodefolds.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nodefolds.com/blog"},{"@type":"ListItem","position":3,"name":"What an API key is, and how to keep yours safe","item":"https://nodefolds.com/blog/keep-your-api-key-safe"}]}</script>
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:section" content="Guides">
+<link rel="preload" href="/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="/"><img src="/img/nodefolds-mark-white.svg" alt="" width="24" height="24"><span>Node Folds</span></a><nav class="toplinks" aria-label="Main"><a class="hide-s" href="/">Company</a><a class="hide-s" href="/vesper">Vesper</a><a href="/blog" aria-current="page">Blog</a><a class="hide-s" href="/support">Support</a><a class="btn w" href="/vesper">Explore Vesper</a></nav></div></header>
+<main>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/blog">Blog</a><span aria-hidden="true">/</span><span>Guides</span></nav></div>
+<article>
+<header class="wrap ahead"><span class="cat">Guides</span><h1>What an API key is, and how to keep yours safe</h1><p class="dek">A key lets an app use an AI provider as you. Here is what that means, and seven habits that keep it safe.</p><div class="ameta"><span>By Node Folds</span><i></i><time datetime="2026-12-13">December 13, 2026</time><i></i><span>4 min read</span></div></header>
+<div class="wrap"><figure class="cover" style="margin-top:0"><img src="/img/blog/keep-your-api-key-safe.webp" alt="A provider key saved on this device, shown as a quiet card on a dark backdrop" width="1200" height="630" fetchpriority="high"></figure></div>
+<div class="wrap"><div class="body">
+<p>Many AI apps, including Vesper, ask you to paste in an API key. If you have never used one, it can feel like a technical hurdle, or a risk. It is neither, once you know what a key is and a few simple rules for keeping it safe.</p>
+
+<h2>What an API key is</h2>
+
+<p>An API key is a long secret code that lets an app use an AI provider's models on your behalf. Think of it as a building pass. The provider gives it to you when you create an account, and any app holding that pass can send requests to the provider as you.</p>
+
+<p>That is why a key matters. Whatever is done with your key counts as you: it uses your free allowance, and on a paid plan, your money. A key is effectively a password, and it deserves the same care.</p>
+
+<h2>Why apps ask for your own key</h2>
+
+<p>An app can work in one of two ways. It can run every request through its own account and its own servers, which usually means a subscription and your chats passing through the company. Or it can let you bring your own key, so requests go from your device directly to the provider you picked.</p>
+
+<p>Bringing your own key has real benefits:</p>
+
+<ul>
+<li><strong>Free access.</strong> Several providers offer free plans with daily or monthly allowances. With your own key, you use those allowances directly, with no subscription in between.</li>
+<li><strong>Fewer middlemen.</strong> Your prompts go to the provider, not through the app company as well.</li>
+<li><strong>Control.</strong> You can see your usage on the provider's dashboard, set limits, and revoke access at any time.</li>
+</ul>
+
+<h2>How to get a key</h2>
+
+<p>The steps are almost the same everywhere. Using OpenRouter as an example:</p>
+
+<ol>
+<li>Go to the provider's website and create a free account.</li>
+<li>Open the section called Keys or API Keys.</li>
+<li>Create a new key and give it a name you will recognize, such as the app you will use it with.</li>
+<li>Copy the key and paste it into the app. Many providers show the full key only once, so paste it right away.</li>
+</ol>
+
+<p>Free allowances change over time and differ by provider, so check the provider's pricing page for the current limits. Groq, Cerebras, Google Gemini and Mistral all follow the same pattern from their own dashboards.</p>
+
+<h2>Seven rules for keeping a key safe</h2>
+
+<ol>
+<li><strong>Never post it publicly.</strong> Not in a screenshot, a forum post, a support ticket, a chat with an AI, or a code repository. Automated bots scan public sites for leaked keys within minutes.</li>
+<li><strong>One key per app.</strong> If something goes wrong, you can revoke that single key without breaking everything else.</li>
+<li><strong>Name your keys.</strong> A key called "Vesper laptop" is easy to find and revoke later. A key called "key 3" is not.</li>
+<li><strong>Set a spending limit</strong> if you add payment details. Most providers let you cap spending per key or per month, so a leak cannot run up a large bill.</li>
+<li><strong>Do not save keys on shared computers.</strong> An app that stores your key on the device means anyone using that device profile may be able to use it.</li>
+<li><strong>Check your usage now and then.</strong> Unfamiliar activity on the provider's dashboard is the earliest sign of a leak.</li>
+<li><strong>Revoke and replace if in doubt.</strong> Creating a new key takes a minute. If you think a key was exposed, delete it on the provider's dashboard and paste a fresh one into the app.</li>
+</ol>
+
+<div class="note"><b>Leaked a key?</b><p>Do not wait. Open the provider's dashboard, delete the key, then create a new one. Deleting it stops it working everywhere at once. Then check recent usage and, if you have a payment method on file, contact the provider about any charges you did not make.</p></div>
+
+<h2>How Vesper stores your key</h2>
+
+<p>In <a href="/vesper">Vesper</a>, your key is saved on your device, in the app on that computer or in that browser. It is sent only to the provider it belongs to, as the credential for your requests. There is no Vesper account and no Vesper server, so Node Folds never receives or stores it. You can remove a key at any time in Settings, under Providers.</p>
+
+<p>Because the key lives on your device, the device's security is the key's security. Use a screen lock, keep your browser and system updated, and remove keys from any device you are giving away or no longer use. You can read more about what stays on your device in <a href="/blog/where-your-ai-chats-go">where your AI chats go</a>.</p>
+
+<h2>The short version</h2>
+
+<p>An API key is a password that lets an app use an AI provider as you. Create one key per app, give it a clear name, set a spending limit if you pay, never share it, and revoke it the moment you are unsure. With those habits, bringing your own key is one of the safest and cheapest ways to use the best AI models.</p>
+</div>
+<div class="share"><span>Found this useful? Pass it on.</span><button class="btn g" type="button" id="copy">Copy link</button><a class="btn g" href="https://x.com/intent/post?text=What%20an%20API%20key%20is%2C%20and%20how%20to%20keep%20yours%20safe&amp;url=https%3A%2F%2Fnodefolds.com%2Fblog%2Fkeep-your-api-key-safe" target="_blank" rel="noopener">Share on X</a></div></div>
+</article>
+<section class="wrap more" aria-labelledby="more"><div class="sec-h"><h2 id="more">Keep reading</h2><a class="date" href="/blog">All articles</a></div><div class="tiles" style="margin-bottom:0"><a class="tile" href="/blog/one-person-power-of-a-team"><div class="timg"><img src="/img/blog/one-person-power-of-a-team.webp" alt="The Node Folds mark, four ember folds around a star shaped opening" width="1200" height="630" loading="lazy"></div><div class="ttxt"><span class="cat">Company</span><h3>One person, the power of a team</h3><p>Why Node Folds exists, what we mean by folding, and the promises we built the company around.</p><span class="date"><time datetime="2026-12-13">December 13, 2026</time></span></div></a><a class="tile" href="/blog/run-ai-on-your-own-pc"><div class="timg"><img src="/img/blog/run-ai-on-your-own-pc.webp" alt="Vesper for Windows showing models recommended for a PC with 32 GB of memory and a 12 GB graphics card" width="1200" height="630" loading="lazy"></div><div class="ttxt"><span class="cat">Guides</span><h3>How to run AI on your own Windows PC</h3><p>Two numbers in Task Manager tell you which model your PC can run. Here is how to read them, and what to install.</p><span class="date"><time datetime="2026-12-13">December 13, 2026</time></span></div></a></div></section>
+<section class="wrap"><div class="cta"><h2>An AI you <span class="grad">can trust.</span></h2><p>Vesper puts the best free AI models in one private app, with no account. On Windows, it runs models on your own PC.</p><div class="row"><a class="btn w" href="/vesper">Explore Vesper</a><a class="btn g" href="https://vesper.nodefolds.com" rel="noopener">Open in browser</a></div></div></section>
+</main>
+<script>document.getElementById("copy").onclick=e=>{navigator.clipboard.writeText(location.origin+location.pathname).then(()=>{e.target.textContent="Link copied";setTimeout(()=>e.target.textContent="Copy link",1800)})};</script>
+<footer class="foot"><div class="wrap"><span>Copyright © 2026 Node Folds. All rights reserved.</span><nav aria-label="Company"><a href="/">Node Folds</a><a href="/vesper">Vesper</a><a href="/blog">Blog</a><a href="/blog/feed.xml">RSS</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
+</body>
+</html>
