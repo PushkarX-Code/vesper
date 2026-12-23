@@ -410,7 +410,7 @@ body.space-collapsed .spaceview{align-items:center}
 .codetop{flex:0 0 auto;display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line-soft);overflow-x:auto}
 .codetop .btn{height:32px;padding:0 10px;font-size:12.5px;flex:0 0 auto}
 .codearea{flex:1;min-height:0;display:flex;overflow:hidden;background:var(--bg)}
-.gutter{flex:0 0 auto;width:42px;padding:10px 8px 10px 0;text-align:right;font-family:var(--mono);font-size:12.5px;line-height:20px;color:var(--faint);border-right:1px solid var(--line-soft);overflow:hidden;user-select:none}
+.gutter{white-space:pre;flex:0 0 auto;width:42px;padding:10px 8px 10px 0;text-align:right;font-family:var(--mono);font-size:12.5px;line-height:20px;color:var(--faint);border-right:1px solid var(--line-soft);overflow:hidden;user-select:none}
 .codearea textarea{flex:1;min-width:0;resize:none;border:0;outline:0;background:none;padding:10px 12px;font-family:var(--mono);font-size:12.5px;line-height:20px;color:var(--fg);white-space:pre;overflow:auto;tab-size:2}
 .codefoot{flex:0 0 auto;padding:8px 12px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--muted)}
 /* details panel */
@@ -968,6 +968,21 @@ body.dock .btn.block{width:auto;height:38px;padding:0 16px;font-size:14px;border
 .row:active,.sg:active,.lcard:active{transform:scale(.985)}
 @media (hover:hover){.sg:hover,.lcard:hover{transform:translateY(-2px)}.icon-btn:hover,.c-btn:hover{background:var(--raised)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.12s!important;transition-duration:.12s!important}}
+.hstart{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.page .switch{flex:none}.page .row:has(>.switch) .tx span{white-space:normal}.page button.row .tx span{white-space:normal}
+/* phones: Agent and Code stack above the chat, and Settings rows wrap instead of squeezing */
+body:not(.dock)[data-space="agent"] .app,body:not(.dock)[data-space="code"] .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,46%) minmax(0,1fr) auto}
+body:not(.dock)[data-space] .app>.spaceview:not([hidden]){grid-column:1;grid-row:2;border-left:0;border-bottom:1px solid var(--line-soft)}
+body:not(.dock)[data-space="agent"] .app>.thread,body:not(.dock)[data-space="code"] .app>.thread{grid-row:3}
+body:not(.dock)[data-space="agent"] .app>.composer-wrap,body:not(.dock)[data-space="code"] .app>.composer-wrap{grid-row:4}
+body:not(.dock).space-collapsed[data-space="agent"] .app,body:not(.dock).space-collapsed[data-space="code"] .app{grid-template-rows:auto 0 minmax(0,1fr) auto}
+body:not(.dock).space-collapsed .app>.spaceview{display:none}
+body:not(.dock) .codetop{overflow-x:auto;flex-wrap:nowrap}body:not(.dock) .codetop .btn{flex:none}
+body:not(.dock) .keyrow{flex-wrap:wrap}body:not(.dock) .keyrow .tx,body:not(.dock) .keyrow .keyin{flex:1 0 100%}
+.page:not(.modal) .pnav button{flex:none;min-width:0;white-space:nowrap}
+body:not(.dock) .laytop{display:none}
+.hero h1.hl,.hero h1.hl span{padding-bottom:.14em}
+body:not(.dock) .hero h1.hl{display:flex;flex-direction:column;align-items:center;gap:12px}
 </style>
 </head>
 <body>
@@ -1257,7 +1272,7 @@ function load(){
   s.agent.goal = String(s.agent.goal || "");
   s.agent.steps = Array.isArray(s.agent.steps) ? s.agent.steps.filter(x => x && x.text).slice(0, 60) : [];
   s.agent.steps.forEach((x, i) => { x.id = String(x.id || "s" + i + "-" + Date.now()); x.text = String(x.text).slice(0, 300); x.status = ["todo", "doing", "done"].includes(x.status) ? x.status : "todo"; x.note = String(x.note || "").slice(0, 2000); x.at = +x.at || Date.now(); x.open = x.open !== false; });
-  s.agent.awaiting = s.agent.awaiting === true;
+  s.agent.awaiting = false;
   s.codeFiles = Array.isArray(s.codeFiles) && s.codeFiles.length ? s.codeFiles.filter(x => x && x.name).slice(0, 40).map(x => ({name:String(x.name).slice(0, 80), content:String(x.content || "")})) : [{name:"main.js", content:"// Write code here, or open a code block from a reply.\n"}];
   s.codeActive = s.codeFiles.some(f => f.name === s.codeActive) ? s.codeActive : s.codeFiles[0].name;
   s.waitlist = s.waitlist && typeof s.waitlist === "object" ? s.waitlist : {};
@@ -1598,7 +1613,7 @@ function seg(options, cur, onPick){
 /* ---------- main screen ---------- */
 const thread = $("#thread"), inner = $("#threadInner"), input = $("#input"), sendBtn = $("#send");
 let privateMode = false, editIdx = null, stick = true;
-let busy = false, busyChat = null, controller = null, live = null, queued = [];
+let busy = false, busyChat = null, controller = null, live = null, queued = [], steering = false;
 function greeting(){
   const hr = new Date().getHours();
   if (hr < 5) return "Up late";
@@ -1656,19 +1671,20 @@ async function pcSetup(m){
 function renderFoot(){
   const t = $("#dStatusT"), sub = $("#dStatusS"); if (!t) return;
   const da = $("#dAvatar"); if (da) da.replaceWith(Object.assign(avatarEl(), {id:"dAvatar"}));
-  const n = Object.keys(PROVIDERS).filter(p => ready(p)).length;
+  const n = Object.keys(PROVIDERS).filter(p => ready(p)).length, ln = S.conns.filter(x => x.id !== "pc").length;
   const nm = (prof().name || "").trim();
   if (DESKTOP) { t.textContent = nm || (pcFiles.length ? "Local AI ready" : "Set up local AI"); sub.textContent = pcFiles.length ? pcFiles.length + (pcFiles.length > 1 ? " models" : " model") + " on this PC" : "One click, works offline"; }
-  else { t.textContent = nm || "Free and private"; sub.textContent = n ? n + (n > 1 ? " providers" : " provider") + " connected" : "Add a free model to start"; }
+  else { t.textContent = nm || "Free and private"; sub.textContent = n ? n + (n > 1 ? " providers" : " provider") + " connected" : ln ? ln + (ln > 1 ? " local servers" : " local server") + " connected" : "Add a free model to start"; }
 }
 function renderHero(){
   inner.innerHTML = ""; $("#sugBelow").innerHTML = ""; sugList = []; sugIdx = -1;
   const hero = h("div", {class:"hero ready plain"}), main = h("div", {class:"hero-main"});
   if (privateMode) main.append(h("h1", {class:"hl", html:"Private chat<i>.</i>"}), h("p", {class:"hsub", text:"This chat will not be saved to your history."}));
   else { const nm = ((prof().call || prof().name || "").trim().split(/\s+/)[0] || ""); main.append(h("h1", {class:"hl"}, h("i", {class:"logo-flat hmark", "aria-hidden":"true"}), h("span", {text:greeting() + (nm ? ", " + nm : "")}))); }
-  if (!anyReady()) main.append(h("p", {class:"hsub", text:"No model yet. Add one in Settings, under Providers or Models."}));
+  if (!anyReady()) main.append(h("p", {class:"hsub", text:"Add a free model to start. It takes about a minute."}), h("div", {class:"hstart"},
+    h("button", {class:"btn primary sm", type:"button", text:"Connect a model", onclick:() => toSettings("providers")}), h("button", {class:"btn sm", type:"button", text:"Use a local model", onclick:() => toSettings("local")})));
   hero.append(main); inner.append(hero);
-  input.placeholder = "Ask anything, or type / for skills";
+  if ((S.space || "chat") === "chat" && !(chat() && chat().companion)) input.placeholder = docked() ? "Ask anything, or type / for skills" : "Ask anything";
 }
 // Suggestions while typing: finishes your sentence from ready made prompts and your own earlier ones.
 const PROMPTS = ["Write a hook for a 15 second product video", "Write a UGC ad script for a skincare serum, 30 seconds", "Write a podcast style ad read for a coffee brand", "Give me 10 opening lines for a short video about productivity", "Plan a week of short videos for a small bakery", "Write a video script with a hook, three beats and a call to action", "Turn this idea into a 60 second explainer script", "Write captions for a product demo reel", "Give me thumbnail ideas for a video about learning to cook", "Brainstorm content ideas for this week", "Write a voiceover for a travel montage, calm and cinematic", "Rewrite this script to sound more natural and less like an ad", "Write a cold email to a brand offering UGC content", "Write a product description that sounds human", "Explain this simply, in plain words", "Summarize this in five bullet points", "Plan my day hour by hour, realistic", "Help me prepare for a job interview", "Write a polite follow up email", "Translate this into Spanish and keep the tone", "Explain how this code works, step by step", "Find the bug in this code and fix it", "Write a function that parses a CSV file", "Give me a study plan for learning a new skill in 30 days", "Compare two options and recommend one", "Write a story opening with a strong first line", "Make this paragraph shorter and clearer", "Create a checklist for launching a new product", "Write a shot list for a 30 second commercial", "Describe a cinematic scene I can use as an image prompt"];
@@ -1696,7 +1712,7 @@ function acceptSug(i){ const x = sugList[i]; if (!x) return;
 function renderThread(keep){
   const c = chat();
   appEl.classList.toggle("is-empty", !c || !c.messages.length);
-  input.placeholder = "Ask anything"; requestAnimationFrame(autosize);
+  requestAnimationFrame(autosize);
   if (!c || !c.messages.length) { $("#sugBelow").innerHTML = ""; renderHero(); stick = true; $("#toBottom").classList.remove("on"); return; }
   const st = thread.scrollTop;
   inner.innerHTML = "";
@@ -1725,7 +1741,7 @@ function msgEl(c, m, i){
     const pills = h("div", {class:"pills"});
     if (last) pills.append(pillBtn("refresh-cw", "Try again", () => retry()));
     pills.append(pillBtn("sparkles", "Change model", () => openModels()));
-    if (m.fix === "key" && PROVIDERS[m.pid]) pills.append(pillBtn("key-round", "Fix key", () => openProvider(m.pid)));
+    if (m.fix === "key" && PROVIDERS[m.pid]) pills.append(pillBtn("key-round", "Fix key", () => toSettings("prov:" + m.pid)));
     if (m.fix === "local" && S.conns.some(x => x.id === m.pid)) pills.append(pillBtn("laptop", "Check server", () => toSettings("conn:" + m.pid)));
     wrap.append(h("div", {class:"errcard"}, h("p", {text:m.content}), pills));
     return wrap;
@@ -1767,7 +1783,7 @@ addEventListener("resize", () => stickDown(false));
 function leaveTemp(){ S.chats = S.chats.filter(c => c.id === busyChat || (!c.temp && (c.messages.length || !c.companion))); }
 function newChat(){
   if (S.space && S.space !== "chat") setSpace("chat");
-  if (busy) controller && controller.abort();
+  if (busy) { queued = []; controller && controller.abort(); }
   leaveTemp(); S.current = null; privateMode = false; cancelEdit(); save();
   if (stack.length) closeAll();
   refreshMain();
@@ -1775,7 +1791,7 @@ function newChat(){
 }
 function openChat(id){
   if (S.space && S.space !== "chat") setSpace("chat");
-  if (busy && busyChat !== id) controller && controller.abort();
+  if (busy && busyChat !== id) { queued = []; controller && controller.abort(); }
   leaveTemp(); S.current = id; privateMode = false; cancelEdit();
   const c = chat(); if (c) S.model = c.model;
   save(); closeTop(); refreshMain();
@@ -1799,7 +1815,7 @@ function deleteChat(id){
 /* composer */
 function autosize(){ input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, innerHeight * 0.38) + "px"; }
 function syncSend(){
-  if (busy) { sendBtn.disabled = false; sendBtn.classList.add("stop"); sendBtn.innerHTML = ic("stop"); sendBtn.setAttribute("aria-label", "Stop"); }
+  if (busy && !input.value.trim() && !pending.length) { sendBtn.disabled = false; sendBtn.classList.add("stop"); sendBtn.innerHTML = ic("stop"); sendBtn.setAttribute("aria-label", "Stop"); }
   else { sendBtn.classList.remove("stop"); sendBtn.innerHTML = ic("arrow-up"); sendBtn.setAttribute("aria-label", "Send"); sendBtn.disabled = !input.value.trim() && !pending.length; }
 }
 input.addEventListener("input", () => { autosize(); syncSend(); sugHold = false; renderTypeSug(); });
@@ -1810,42 +1826,47 @@ input.addEventListener("keydown", e => { if (!sugList.length) return;
   else if (e.key === "Enter" && sugIdx >= 0) { e.preventDefault(); e.stopImmediatePropagation(); acceptSug(sugIdx); }
   else if (e.key === "Escape") { sugHold = true; renderTypeSug(); } }, true);
 input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && (S.sendKey === "ctrl" ? (e.ctrlKey || e.metaKey) : true)) { e.preventDefault(); submit(); } });
-$("#composer").addEventListener("submit", e => { e.preventDefault(); submit(); });
+$("#composer").addEventListener("submit", e => { e.preventDefault(); submit(); renderTypeSug(); });
 $("#modelChip").onclick = () => openModels();
 $("#cancelEdit").onclick = () => cancelEdit();
 function startEdit(i){
   if (busy) { toast("Wait for the reply to finish"); return; }
   const c = chat(); if (!c || !c.messages[i]) return;
-  editIdx = i; input.value = c.messages[i].content; autosize(); syncSend();
+  const m = c.messages[i]; editIdx = i; input.value = m.content; autosize();
+  pending = (m.images || []).map((url, n) => ({kind:"image", name:"Photo " + (n + 1), url})).concat((m.files || []).map(f => ({kind:"file", name:f.name, text:f.text}))); renderAttach();
   $("#editing").hidden = false; input.focus();
 }
 function cancelEdit(){
   if (editIdx == null) return;
-  editIdx = null; $("#editing").hidden = true; input.value = ""; autosize(); syncSend();
+  editIdx = null; $("#editing").hidden = true; input.value = ""; pending = []; autosize(); renderAttach();
 }
-function submit(){
-  const text = input.value.trim();
+// While a reply is running: an empty box means stop. Text either steers (stop, then send) or waits in the queue.
+// q is a message sent by the app itself (from the queue or the agent board), so the draft in the box stays untouched.
+function submit(q){
+  const text = q ? q.text : input.value.trim(), atts = q ? q.pending : pending;
+  const clearBox = () => { if (q) return; input.value = ""; pending = []; autosize(); renderAttach(); };
   if (busy) {
-    if (!text && !pending.length) return;
-    if (S.follow === "queue") { queued.push({text:text, pending:pending.slice(), chat:chat() ? chat().id : null}); input.value = ""; autosize(); pending = []; renderAttach(); syncSend(); toast("Queued. It sends when the reply finishes."); }
-    else if (controller) controller.abort();
+    if (!text && !atts.length) { if (controller) controller.abort(); return; }
+    const item = {text, pending:atts.slice(), chat:busyChat}; clearBox();
+    if (S.follow === "queue") { queued.push(item); toast("Queued. It sends when the reply finishes."); }
+    else { queued.unshift(item); steering = true; if (controller) controller.abort(); }
     return;
   }
-  if (!text && !pending.length) return;
+  if (!text && !atts.length) return;
   if (!anyReady()) { toSettings("providers"); return; }
   const m = modelByKey(curKey());
   if (!m) { openModels(); return; }
   if (!ready(m.p)) { toast("Add your " + provOf(m.p).name + " key in Settings first"); notifyEvent("attention", "Vesper needs a key", "Add a key for " + provOf(m.p).name + " in Settings to keep chatting."); toSettings("prov:" + m.p); return; }
   const c = ensureChat();
   if (editIdx != null) { c.messages = c.messages.slice(0, editIdx); editIdx = null; $("#editing").hidden = true; }
-  const title = text || (pending[0] ? pending[0].name : "New chat");
+  const title = text || (atts[0] ? atts[0].name : "New chat");
   if (!c.messages.length) c.title = title.slice(0, 48) + (title.length > 48 ? "…" : "");
   const um = {role:"user", content:text, at:Date.now()};
-  const imgs = pending.filter(a => a.kind === "image").map(a => a.url), files = pending.filter(a => a.kind === "file").map(a => ({name:a.name, text:a.text}));
+  const imgs = atts.filter(a => a.kind === "image").map(a => a.url), files = atts.filter(a => a.kind === "file").map(a => ({name:a.name, text:a.text}));
   if (imgs.length) um.images = imgs;
   if (files.length) um.files = files;
   c.messages.push(um); c.updated = Date.now(); save();
-  input.value = ""; autosize(); pending = []; renderAttach();
+  clearBox();
   if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
   renderHeader(); renderThread(); playSound("interface"); generate();
 }
@@ -1858,11 +1879,11 @@ function retry(){
 
 /* streaming */
 let lastReq = null;
-const KEEP_KEYS = ["keys", "chats", "memory", "companions", "projects", "profile", "conns", "waitlist", "current", "skills", "models", "model", "media", "stats", "usage"];
+const KEEP_KEYS = ["keys", "chats", "memory", "companions", "projects", "profile", "conns", "waitlist", "current", "skills", "models", "model", "media", "stats", "usage", "hidden", "agent", "codeFiles", "codeActive", "v"];
 function exportSettings(){ const o = {vesperSettings:1}; Object.keys(S).forEach(k => { if (!KEEP_KEYS.includes(k)) o[k] = S[k]; });
   const a = h("a", {href:URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], {type:"application/json"})), download:"vesper-settings.json"}); document.body.append(a); a.click(); a.remove(); toast("Settings saved"); }
 function importSettings(){ const f = h("input", {type:"file", accept:"application/json,.json"}); f.onchange = async () => { try { const o = JSON.parse(await f.files[0].text()); if (!o || !o.vesperSettings) throw 0; Object.keys(o).forEach(k => { if (k !== "vesperSettings" && !KEEP_KEYS.includes(k)) S[k] = o[k]; }); save(); toast("Settings loaded"); setTimeout(() => location.reload(), 500); } catch (e) { toast("That is not a Vesper settings file"); } }; f.click(); }
-function resetSettings(){ Object.keys(S).forEach(k => { if (!KEEP_KEYS.includes(k)) delete S[k]; }); S.temp = 0.8; save(); toast("Settings reset"); setTimeout(() => location.reload(), 500); }
+function resetSettings(){ Object.keys(S).forEach(k => { if (!KEEP_KEYS.concat("about", "respond").includes(k)) delete S[k]; }); S.temp = 0.8; save(); toast("Settings reset"); setTimeout(() => location.reload(), 500); }
 async function generate(){
   const c = chat(); if (!c) return;
   const m = modelByKey(c.model); const P = m && provOf(m.p);
@@ -1878,7 +1899,7 @@ async function generate(){
   if (S.seed !== undefined && S.seed !== "") payload.seed = S.seed; if (S.stop) payload.stop = S.stop.split(",").map(x => x.trim()).filter(Boolean).slice(0, 4); if (S.reason) payload.reasoning_effort = S.reason;
   if (payload.stream && ["openrouter", "groq", "cerebras", "pc"].includes(P.id)) payload.stream_options = {include_usage:true};
   lastReq = {url:P.base.replace(/\/+$/, "") + "/chat/completions", provider:P.id, payload};
-  act = {chat:c.id, model:mk(m), phase:"Sending to " + (P.id === "pc" ? "this PC" : P.name), start:performance.now(), first:0, chars:0, rchars:0, rtail:"", usage:null, max:len.tokens, inTok:estTok(JSON.stringify(payload.messages))};
+  act = {chat:c.id, model:mk(m), phase:"Sending to " + (P.id === "pc" ? "this PC" : P.name), start:performance.now(), first:0, chars:0, rchars:0, rtail:"", usage:null, max:payload.max_tokens, inTok:estTok(JSON.stringify(payload.messages))};
   if (P.id === "pc") wakeOn();
   inspTick();
 
@@ -1965,27 +1986,29 @@ async function generate(){
     if (reasoning) { out.reasoning = reasoning.slice(0, 20000); out.secs = secs || Math.max(1, Math.round((performance.now() - (t0 || performance.now())) / 1000)); }
     out.stats = actStats();
     c.messages.push(out);
-  } else if (aborted) c.messages.push({role:"assistant", error:true, content:"You stopped this reply.", model:mk(m), at:Date.now()});
+  } else if (aborted && steering) { /* the follow up message takes its place */ }
+  else if (aborted) c.messages.push({role:"assistant", error:true, content:"You stopped this reply.", model:mk(m), at:Date.now()});
   else c.messages.push({role:"assistant", error:true, content:fail.friendly, fix:fail.fix || null, pid:P.id, model:mk(m), at:Date.now()});
   const replyOk = !!text.trim();
   act.phase = replyOk ? "Done" : aborted ? "Stopped" : "Failed"; act.end = performance.now();
   wakeOff();
   notifyEvent(replyOk ? "done" : "failed", replyOk ? "Vesper" : "Vesper needs you", replyOk ? "Your reply is ready." : "A reply failed. Open Vesper to try again.");
-  busy = false; busyChat = null; controller = null; live = null;
+  busy = false; busyChat = null; controller = null; live = null; steering = false;
   c.updated = Date.now(); save(); syncSend(); inspTick();
   if (chat() === c) renderThread(true);
   if (S.agent.awaiting) {
     S.agent.awaiting = false;
-    const lastA = [...c.messages].reverse().find(m => m.role === "assistant" && !m.error);
-    const lines = lastA ? String(lastA.content).split("\n").map(x => x.replace(/^\s*(?:[-*]|\d+[.)])\s*/, "").trim()).filter(x => x.length > 3 && x.length < 220).slice(0, 12) : [];
+    const raw = replyOk && !aborted ? text.split("\n") : [], num = raw.filter(x => /^\s*(?:\*\*)?\d+[.)]/.test(x));
+    const lines = raw.length ? (num.length ? num : raw).map(x => x.replace(/\*\*/g, "").replace(/^\s*(?:[-*]|\d+[.)])\s*/, "").trim()).filter(x => x.length > 3 && x.length < 220).slice(0, 12) : [];
     if (lines.length) { lines.forEach((t, i) => S.agent.steps.push({id:"s" + Date.now() + i + Math.random().toString(36).slice(2, 6), text:t, parent:null, status:"todo", note:"", at:Date.now() + i, open:true})); toast("Plan added to the agent board"); }
     save(); if (S.space === "agent") renderSpace();
   }
-  if (queued.length) { const q = queued.shift(); if (!q.chat || (chat() && chat().id === q.chat)) { input.value = q.text; pending = q.pending; renderAttach(); submit(); } }
+  queued = queued.filter(q => chat() && chat().id === q.chat);
+  if (queued.length) submit(queued.shift());
 }
 
 /* ---------- details panel: the model, live activity and token use ---------- */
-let act = null, inspTimer = 0;
+let act = null, inspTimer = 0, outCache = null;
 // Panel tabs: Details is always there; other tabs (Preview now, editor, browser and logins in Phase 2) open beside it.
 let pTabs = [], pActive = "details";
 function openPanelTab(tab){ const i = pTabs.findIndex(t => t.id === tab.id); if (i >= 0) pTabs[i] = tab; else pTabs.push(tab); pActive = tab.id; if (!S.insp) { S.insp = true; save(); } renderInsp(); renderHeader(); }
@@ -2007,7 +2030,7 @@ function actStats(){
 function ctxOf(m){ if (!m) return null; if (m.ctx) return m.ctx; if (m.p === "pc") return 8192; return null; }
 function inspOn(){ const c = chat(); return docked() && !!S.insp && (S.space || "chat") === "chat" && (!!(c && c.messages.length) || pTabs.length > 0); }
 function setInsp(on){ S.insp = !!on; save(); document.body.classList.toggle("insp-on", inspOn()); renderInsp(); renderHeader(); }
-function inspTick(){ renderInsp(); clearInterval(inspTimer); if (busy && inspOn()) inspTimer = setInterval(() => { if (!busy) clearInterval(inspTimer); renderInsp(); }, 500); }
+function inspTick(){ renderInsp(); clearInterval(inspTimer); if (busy && inspOn()) inspTimer = setInterval(() => { if (!busy) clearInterval(inspTimer); if (pActive === "details") renderInsp(); }, 500); }
 function irow(k, v, cls){ return h("div", {class:"irow" + (cls ? " " + cls : "")}, h("span", {text:k}), h("b", {text:v})); }
 function renderInsp(){
   const el = $("#insp"); document.body.classList.toggle("insp-on", inspOn()); if (!inspOn()) return;
@@ -2023,7 +2046,7 @@ function renderInsp(){
     h("div", {class:"imodel"}, h("b", {text:m ? m.name : "No model"}), h("span", {text:m ? m.id : "Pick one in the message box"})),
     irow("Runs", !m ? "" : m.p === "pc" ? "On this PC" : P && P.local ? "Your server, " + P.name : "Cloud, " + (P ? P.name : m.p)),
     irow("Context window", ctx ? nf(ctx) + " tokens" : "Not reported"),
-    irow("Reply limit", nf(len.tokens) + " tokens"),
+    irow("Reply limit", nf(S.maxTok || len.tokens) + " tokens"),
     irow("Creativity", creativityWord(S.temp) + ", " + S.temp)));
   const now = performance.now(), live = act && busy && c && act.chat === c.id;
   if (live || (act && c && act.chat === c.id && act.end && now - act.end < 60000)) {
@@ -2052,7 +2075,8 @@ function renderInsp(){
   const asked = Object.keys(S.waitlist || {}).filter(k => k.startsWith("app:")).length;
   el.append(h("div", {class:"isec"}, h("button", {class:"irow ilink", type:"button", onclick:() => openApps()}, h("span", {text:"Connectors"}), h("b", {text:asked ? asked + " requested" : "None yet"}))));
   const outs = h("div", {class:"isec"}, h("h4", {text:"Outputs"})); el.append(outs);
-  mediaAll().then(all => { if (!all.length) { outs.append(h("div", {class:"inote", text:"Images and videos you create show up here."})); return; } all.slice(0, 4).forEach(it => outs.append(h("button", {class:"iout", type:"button", onclick:() => previewMedia(it)}, it.kind === "video" ? h("span", {class:"ith", html:ic("video")}) : h("img", {src:murl(it), alt:""}), h("span", {text:it.prompt})))); outs.append(h("button", {class:"inote ilink2", type:"button", text:"Show more", onclick:() => openLibrary()})); }).catch(() => {});
+  const fillOuts = all => { outCache = all; if (!all.length) { outs.append(h("div", {class:"inote", text:"Images and videos you create show up here."})); return; } all.slice(0, 4).forEach(it => outs.append(h("button", {class:"iout", type:"button", onclick:() => previewMedia(it)}, it.kind === "video" ? h("span", {class:"ith", html:ic("video")}) : h("img", {src:murl(it), alt:""}), h("span", {text:it.prompt})))); outs.append(h("button", {class:"inote ilink2", type:"button", text:"Show more", onclick:() => openLibrary()})); };
+  if (live && outCache) fillOuts(outCache); else mediaAll().then(fillOuts).catch(() => {});
   el.append(h("div", {class:"inote", style:"padding:4px 18px 18px", text:"Exact counts come from the provider when it reports them. Others are estimates."}));
 }
 /* ---------- drawer ---------- */
@@ -2085,7 +2109,7 @@ function agentNode(s, depth){
   const acts = h("span", {class:"macts"},
     h("button", {type:"button", "aria-label":"Change status of " + s.text, title:"Change status", html:ic("circle-check"), onclick:e => { e.preventDefault(); e.stopPropagation(); agentCycle(s); }}),
     h("button", {type:"button", "aria-label":"Edit " + s.text, title:"Edit step", html:ic("pencil"), onclick:e => { e.preventDefault(); e.stopPropagation(); agentEdit(s); }}),
-    h("button", {type:"button", "aria-label":"Delete " + s.text, title:"Delete step", html:ic("trash-2"), onclick:e => { e.preventDefault(); e.stopPropagation(); S.agent.steps = S.agent.steps.filter(x => x !== s && x.parent !== s.id); save(); renderSpace(); }}));
+    h("button", {type:"button", "aria-label":"Delete " + s.text, title:"Delete step", html:ic("trash-2"), onclick:e => { e.preventDefault(); e.stopPropagation(); const gone = new Set([s.id]); for (let n = 0; n !== gone.size;) { n = gone.size; S.agent.steps.forEach(x => { if (gone.has(x.parent)) gone.add(x.id); }); } S.agent.steps = S.agent.steps.filter(x => !gone.has(x.id)); save(); renderSpace(); }}));
   const sum = h("summary", {class:"msum"}, h("i", {class:"ic chev", html:ic("chevron-right")}), h("i", {class:"mdot " + s.status}), h("span", {class:"mtext"}, h("span", {text:s.text}), h("small", {text:s.status === "done" ? "Done" : s.status === "doing" ? "In progress" : "Planned"})), acts);
   const kids = S.agent.steps.filter(x => x.parent === s.id);
   const body = h("div", {class:"mbody"}, h("p", {class:"sp-empty", text:s.note || "No note yet."}),
@@ -2097,9 +2121,9 @@ function agentNode(s, depth){
 }
 function askAgentPlan(){
   if (!S.agent.goal.trim()) { setAgentGoal(); return; }
-  S.agent.awaiting = true; save();
-  input.value = "Make a short step by step plan for this goal: " + S.agent.goal + ". Number each step on its own line. Do not run anything.";
-  autosize(); syncSend(); submit(); toast("Asking Vesper for a plan");
+  if (busy) { toast("Wait for the reply to finish"); return; }
+  submit({text:"Make a short step by step plan for this goal: " + S.agent.goal + ". Number each step on its own line. Do not run anything.", pending:[]});
+  S.agent.awaiting = busy; save(); if (busy) toast("Asking Vesper for a plan");
 }
 function renderAgentPanel(v){
   const body = h("div", {class:"sp-body"});
@@ -2125,7 +2149,10 @@ function addCodeFile(name, content){
   S.codeActive = name; save(); setSpace("code"); renderSpace(); toast(old ? "Updated " + name : "Added " + name);
 }
 function newCodeFile(){ dialog({title:"New file", input:"", placeholder:"main.py", ok:"Create", onOk:v => { const n = (v || "").trim(); if (!n) return; if (S.codeFiles.some(f => f.name === n)) { toast("That file already exists"); return; } S.codeFiles.push({name:n.slice(0, 80), content:""}); S.codeActive = n.slice(0, 80); save(); renderSpace(); }}); }
-function openCodeBlock(code, lang){ const ext = ({javascript:"js", typescript:"ts", python:"py", html:"html", css:"css", json:"json", bash:"sh"})[lang || ""] || "txt"; addCodeFile("snippet." + ext, code); }
+function openCodeBlock(code, lang){ const ext = ({javascript:"js", typescript:"ts", python:"py", html:"html", css:"css", json:"json", bash:"sh"})[lang || ""] || (/^[a-z0-9]{1,5}$/.test(lang || "") && lang !== "code" ? lang : "txt");
+  const same = S.codeFiles.find(f => /^snippet/.test(f.name) && f.content === code); let name = same ? same.name : "snippet." + ext;
+  for (let n = 2; !same && S.codeFiles.some(f => f.name === name); n++) name = "snippet " + n + "." + ext;
+  addCodeFile(name, code); }
 function renderCodePanel(v){
   const f = activeFile(), body = h("div", {class:"sp-body", style:"display:flex;flex-direction:column;padding:0;overflow:hidden"});
   v.append(spaceHead("Code editor", f ? f.name : "No file open"), body);
@@ -2146,7 +2173,7 @@ function renderCodePanel(v){
   body.append(tabs, top, h("div", {class:"codearea"}, gutter, ta), h("div", {class:"codefoot", text:"Saved in this browser. Open a code block from a reply with its Open in editor button."}));
   paint();
 }
-function setSpace(id){ S.space = SPACES[id] ? id : "chat"; S.lastSpace = S.space; save(); renderSpace(); }
+function setSpace(id){ S.space = SPACES[id] && S.spacesOn !== false ? id : "chat"; S.lastSpace = S.space; save(); renderSpace(); }
 // Interface layout: three small previews, like picking a layout in a desktop app.
 function layoutCards(){
   const cur = S.layout || "dock", wrap = h("div", {class:"laycards", role:"radiogroup", "aria-label":"Interface layout"});
@@ -2223,7 +2250,7 @@ function renderDrawer(){
   let last = "";
   const all = chats.length, cap = q || drawerAll ? all : (S.sideCount || 14);
   chats.slice(0, cap).forEach(c => {
-    const g = S.groupChats === false ? "" : (c.pinned && S.sideOrder !== "name" && S.sideOrder !== "oldest" ? "Pinned" : dayGroup(c.updated)); if (g && g !== last) { last = g; list.append(h("div", {class:"d-label", text:g})); }
+    const g = S.groupChats === false || S.sideOrder === "name" ? "" : (c.pinned && S.sideOrder !== "name" && S.sideOrder !== "oldest" ? "Pinned" : dayGroup(c.updated)); if (g && g !== last) { last = g; list.append(h("div", {class:"d-label", text:g})); }
     const k = c.companion ? compById(c.companion) : null;
     const o = h("button", {class:"open", type:"button", onclick:() => openChat(c.id)}, k ? avatar(k, "sm") : null, h("span", {text:c.title}));
     o.addEventListener("contextmenu", e => { e.preventDefault(); chatMenu(c); });
@@ -2287,7 +2314,15 @@ function inlineLayer(render, into, after){
 function openSettings(swap){ open("settings", () => { const L = makePage("Settings", renderSettingsRoot, {modal:true}); settingsNav(L); return L; }, swap); }
 let settingsNavApi = null;
 // Models and keys are added only in Settings. Everything else that needs one sends people here.
-function toSettings(view){ if (settingsNavApi && stack.some(l => l.el && l.el.classList.contains("mroot"))) { settingsNavApi.view(view); return; } openSettings(); setTimeout(() => { if (settingsNavApi) settingsNavApi.view(view); }, 420); }
+// view is a page inside Settings, or "tab:Name" for a section. Anything open above Settings closes first.
+function toSettings(view){
+  const show = () => { if (settingsNavApi) view.indexOf("tab:") === 0 ? settingsNavApi.section(view.slice(4)) : settingsNavApi.view(view); };
+  if (navBusy) { queue.push(() => toSettings(view)); return; }
+  const i = stack.findIndex(l => l.id === "settings");
+  if (i < 0) { openSettings(); show(); return; }
+  show(); const above = stack.length - 1 - i;
+  if (above > 0) { navBusy = true; history.go(-above); clearTimeout(navTimer); navTimer = setTimeout(unlock, 700); }
+}
 function settingsGo(view){ if (settingsNavApi) settingsNavApi.view(view); }
 // Every section stays in the left menu. Provider and model rows redraw the right pane instead of opening a layer.
 function settingsNav(L){
@@ -2607,6 +2642,7 @@ const DESK_BASE = .87;
 function applyAccent(){
   const st = document.documentElement.style, t = THEMES[S.theme] || THEMES.midnight;
   st.setProperty("--accent", t.accent); st.setProperty("--grad", t.grad); st.setProperty("--bg", t.bg);
+  { const i = ICONS.find(x => x.id === S.icon) || ICONS[0]; [["--surface", i.surface], ["--sheet", i.sheet], ["--raised", i.raised], ["--raised-2", i.raised2], ["--line", i.line], ["--line-soft", i.lineSoft]].forEach(([k, v]) => st.setProperty(k, v)); }
   if (t.tint) { const c = t.tint; [["--surface", "rgba(" + c + ",.55)"], ["--sheet", "rgb(" + c + ")"], ["--raised", "rgba(255,255,255,.07)"], ["--raised-2", "rgba(255,255,255,.11)"], ["--line", "rgba(255,255,255,.12)"], ["--line-soft", "rgba(255,255,255,.07)"]].forEach(([k, v]) => st.setProperty(k, v)); }
   else if (t.surface) [["--surface", t.surface], ["--sheet", t.surface], ["--raised", t.raised], ["--raised-2", t.raised2], ["--line", t.line], ["--line-soft", t.lineSoft]].forEach(([k, v]) => st.setProperty(k, v));
   document.body.style.backgroundImage = t.wall || ""; document.body.style.backgroundAttachment = t.wall ? "fixed" : "";
@@ -2780,7 +2816,7 @@ function renderSettingsRoot(w){
   ), gnote("On a wide screen, 100% is drawn slightly smaller so the app reads like a desktop app."));
   w.append(glabel("Chat"), group(
     ctlRow("Submit messages with", "Shift Enter always adds a new line", dropdown("Submit messages with", [["enter", "Enter"], ["ctrl", "Ctrl Enter"]], S.sendKey || "enter", v => { S.sendKey = v; save(); syncEnterHint(); })),
-    ctlRow("Follow-up behavior", "Send while a reply is coming: stop it or queue the next message", dropdown("Follow-up behavior", [["steer", "Steer"], ["queue", "Queue"]], S.follow || "steer", v => { S.follow = v; save(); })),
+    ctlRow("Follow-up behavior", "What happens when you send while a reply is coming. Steer stops it and sends your message right away. Queue waits for it to finish", dropdown("Follow-up behavior", [["steer", "Steer"], ["queue", "Queue"]], S.follow || "steer", v => { S.follow = v; save(); })),
     switchRow({icon:"arrow-down", title:"Follow the reply", sub:"Keep scrolling down while a reply is being written. Turn off to read from the top while it streams", get:() => S.autoScroll !== false, set:v => { S.autoScroll = v; save(); }}),
     switchRow({icon:"brain", title:"Show model thinking", sub:"For models that reason first", get:() => S.thinking, set:v => { S.thinking = v; save(); }}),
     switchRow({icon:"clock", title:"Show message time", sub:"Put the time each reply arrived next to its actions", get:() => !!S.times, set:v => { S.times = v; save(); renderThread(true); }}),
@@ -2809,7 +2845,7 @@ function renderSettingsRoot(w){
     row({icon:"robot", title:"Find your model", sub:"A pick that fits this computer's memory and graphics", onclick:() => settingsGo("advisor")}),
     row({icon:"refresh-cw", title:"Discover models", sub:"Ask each connected provider for its latest list", onclick:() => settingsGo("providers")}),
     row({icon:"laptop", title:"Local models", sub:"Add and manage local connections", val:S.conns.length ? String(S.conns.length) : "", onclick:() => settingsGo("local")}),
-    switchRow({icon:"clock", title:"Keep screen active", sub:"Stop this device from sleeping while a local model runs", get:() => S.wake, set:v => { S.wake = v; save(); if (!v) wakeOff(); else wakeOn(); }})
+    switchRow({icon:"clock", title:"Keep screen active", sub:"Stop this device from sleeping while a local model runs", get:() => S.wake, set:v => { S.wake = v; save(); if (!v) wakeOff(); }})
   ), gnote("A model is saved as provider::id, so two providers can offer the same name. Hidden models stay available in Manage models."));
   w.append(glabel("Parameters"), group(
     ctlRow("Creativity", "How varied replies are, from 0 to 2. Low is focused and repeatable, high is looser. Around 0.7 suits everyday use", numCtl("temp", {min:0, max:2, step:0.05, placeholder:"0.8"})),
@@ -2864,7 +2900,7 @@ function renderSettingsRoot(w){
     switchRow({icon:"bell", title:"Update notices", sub:"A small window when a new version is ready", get:() => !S.updOff, set:v => { S.updOff = !v; save(); }})
   ), gnote("System notices appear only when Vesper is in the background. Your browser asks permission once."));
   w.append(glabel("Shortcuts"), group(
-    ctlRow("New chat", "", h("kbd", {class:"kbdc", text:"Ctrl N"})),
+    ctlRow("New chat", "", h("kbd", {class:"kbdc", text:NEW_KEY})),
     ctlRow("Search chats", "", h("kbd", {class:"kbdc", text:"Ctrl K"})),
     ctlRow("Show or hide the sidebar", "", h("kbd", {class:"kbdc", text:"Ctrl B"})),
     ctlRow("Open or close the details panel", "", h("kbd", {class:"kbdc", text:"Ctrl I"})),
@@ -2891,7 +2927,7 @@ function renderSettingsRoot(w){
     ctlRow("Delete old chats", "Chats you have not touched for this long are removed when Vesper opens. Pinned chats are kept. This cannot be undone", dropdown("Delete old chats", [["0", "Never"], ["30", "After 30 days"], ["90", "After 90 days"], ["365", "After a year"]], String(S.keepDays || 0), v => { if (+v) S.keepDays = +v; else delete S.keepDays; save(); })),
     row({icon:"download", title:"Export chats", sub:"Save a backup file", onclick:exportChats, chev:false}),
     row({icon:"upload", title:"Import chats", sub:"From a Vesper backup file", onclick:() => $("#importFile").click(), chev:false}),
-    row({icon:"trash-2", title:"Delete all chats", danger:true, onclick:() => dialog({title:"Delete all chats?", text:"This removes every chat on this device. It can't be undone.", ok:"Delete all", danger:true, onOk:() => { S.chats = []; S.current = null; save(); renderDrawer(); toast("All chats deleted"); }})}),
+    row({icon:"trash-2", title:"Delete all chats", danger:true, onclick:() => dialog({title:"Delete all chats?", text:"This removes every chat on this device. It can't be undone.", ok:"Delete all", danger:true, onOk:() => { queued = []; if (busy && controller) controller.abort(); S.chats = []; S.current = null; save(); renderDrawer(); toast("All chats deleted"); }})}),
     row({icon:"trash-2", title:"Clear the library", sub:"Deletes every Studio image and video on this device", danger:true, onclick:() => dialog({title:"Clear the library?", text:"This deletes every image and video Studio saved on this device. Chats and settings stay.", ok:"Clear library", danger:true, onOk:clearLibrary})}),
     row({icon:"download", title:"Clear offline cache", sub:"The app downloads again on the next visit", onclick:() => dialog({title:"Clear the offline cache?", text:"Vesper downloads its files again the next time you open it. Chats, settings and the library stay.", ok:"Clear cache", onOk:clearOffline})}),
     row({icon:"user", title:"Reset profile", sub:"Removes your name, photo and work", danger:true, onclick:() => dialog({title:"Reset your profile?", text:"This removes your name, photo, avatar and work. Chats and settings stay.", ok:"Reset profile", danger:true, onOk:() => { S.profile = {}; save(); renderFoot(); again(); toast("Profile reset"); }})})
@@ -2916,11 +2952,11 @@ function renderSettingsRoot(w){
   w.append(glabel("About"), group(
     row({icon:"info", title:"Vesper", sub:"By Node Folds. Free and private", val:"Version " + APP_VERSION, chev:false}),
     row({icon:"download", title:"Check for updates", sub:"Version " + APP_VERSION + ". Checking now is always allowed", onclick:() => checkUpdate(true)}),
-    row({icon:"shield", title:"Privacy policy", sub:"nodefolds.com/privacy", onclick:() => { location.href = "https://nodefolds.com/privacy"; }}),
-    row({icon:"info", title:"Terms of use", sub:"nodefolds.com/terms", onclick:() => { location.href = "https://nodefolds.com/terms"; }}),
-    row({icon:"code", title:"Source code", sub:"github.com/PushkarX-Code/vesper", onclick:() => { location.href = "https://github.com/PushkarX-Code/vesper"; }}),
+    row({icon:"shield", title:"Privacy policy", sub:"nodefolds.com/privacy", onclick:() => { window.open("https://nodefolds.com/privacy", "_blank", "noopener,noreferrer"); }}),
+    row({icon:"info", title:"Terms of use", sub:"nodefolds.com/terms", onclick:() => { window.open("https://nodefolds.com/terms", "_blank", "noopener,noreferrer"); }}),
+    row({icon:"code", title:"Source code", sub:"github.com/PushkarX-Code/vesper", onclick:() => { window.open("https://github.com/PushkarX-Code/vesper", "_blank", "noopener,noreferrer"); }}),
     row({icon:"coffee", title:"Licenses", sub:"Fonts, icons and open source libraries", onclick:() => openLicenses()}),
-    row({icon:"external-link", title:"Open the website", sub:"vesper.nodefolds.com", onclick:() => { location.href = "https://vesper.nodefolds.com"; }})
+    row({icon:"external-link", title:"Open the website", sub:"vesper.nodefolds.com", onclick:() => { window.open("https://vesper.nodefolds.com", "_blank", "noopener,noreferrer"); }})
   ));
 }
 function bytes(n){ n = Math.max(0, +n || 0); return n >= 1073741824 ? (n / 1073741824).toFixed(1) + " GB" : n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
@@ -3034,7 +3070,7 @@ function openLocal(swap, opts){
   const go = (v) => opts && opts.nav ? opts.nav("models", v) : (v.indexOf("conn:") === 0 ? openConn(v.slice(5) === "new" ? null : v.slice(5)) : openAdvisor());
   const render = w => {
     if (inline) w.append(row({icon:"chevron-left", title:"All models", sub:"Back to models", onclick:() => go("home"), chev:false}));
-    if (DESKTOP && !inline) w.append(glabel("On this PC"), group(row({icon:"cpu", title:"Models on this PC", sub:"Download and run models right here, offline", val:pcFiles.length ? String(pcFiles.length) : "", onclick:() => openPC()})), glabel("Other computers and servers"));
+    if (DESKTOP) w.append(glabel("On this PC"), group(row({icon:"cpu", title:"Models on this PC", sub:"Download and run models right here, offline", val:pcFiles.length ? String(pcFiles.length) : "", onclick:() => openPC()})), glabel("Other computers and servers"));
     w.append(gnote("Run models on your own computer with Ollama, LM Studio or any OpenAI compatible server. It only needs to be on the same network as this device."));
     if (S.conns.some(c => c.id !== "pc")) w.append(glabel("Your connections"), group(...S.conns.filter(c => c.id !== "pc").map(c => row({icon:"laptop", title:c.name, sub:c.base, val:S.models.filter(m => m.p === c.id).length + " models", onclick:() => go("conn:" + c.id)}))));
     w.append(h("div", {style:"padding-top:16px"}, h("button", {class:"btn primary block", type:"button", html:ic("plus") + "Add a local model", onclick:() => go("conn:new")})));
@@ -3492,12 +3528,12 @@ function openLanding(id){
   }), true);
 }
 $("#openCreate").onclick = () => openStudio("image", !docked());
-document.querySelectorAll("#drawer .d-new").forEach(b => { b.title = b.textContent.replace(/Ctrl N|Soon/g, "").trim(); });
+document.querySelectorAll("#drawer .d-new").forEach(b => { b.title = b.textContent.replace(/Ctrl (N|Shift O)|Soon/g, "").trim(); });
 
 /* support: goal bar plus the Ko-fi panel inside the app */
 const SUPPORT = {raised:0, goal:250, api:"https://vesper-chat.netlify.app/api/support", kofi:"https://ko-fi.com/buymeacofi/?hidefeed=true&widget=true&embed=true&preview=true"};
 const PERKS = [
-  ["sparkles", "Studios, sooner", "Image Studio and Video Studio move up the list"],
+  ["sparkles", "A better Studio", "More ways to make images and video"],
   ["circle-check", "New verified characters every month", "Fresh personalities, made with care"],
   ["download", "Vesper in the app stores", "Play Store and Microsoft Store versions"],
   ["heart", "Free forever, no ads, no tracking", "Your support keeps it that way"],
@@ -3611,7 +3647,7 @@ function openBackground(){
 }
 
 /* updates: version.json on the site says what is live */
-const APP_VERSION = "3.7";
+const APP_VERSION = "3.8";
 const newer = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
 let updShown = "", updAt = 0;
@@ -3695,10 +3731,11 @@ function adviseModels(ram, vram, list){
   return {best, fast, bestOnGpu:!!gpuFit && best.gb <= gpuFit};
 }
 function openAdvisor(swap, opts){
-  if (opts && opts.into) { opts.nav("models", "local"); return; }
-  if (DESKTOP) { openPC(); return; }
+  const inline = !!(opts && opts.into);
+  if (DESKTOP) { if (inline) opts.nav("models", "local"); openPC(); return; }
   const st = {ram:16, vram:8};
-  open("advisor", () => makePage("Find your model", w => {
+  const render = w => {
+    if (inline) w.append(row({icon:"chevron-left", title:"All models", sub:"Back to models", onclick:() => opts.nav("models", "home"), chev:false}));
     const out = h("div");
     const draw = () => {
       out.innerHTML = "";
@@ -3716,12 +3753,16 @@ function openAdvisor(swap, opts){
     w.append(...segRow("Graphics card memory (VRAM)", [{id:"0", label:"None"}, {id:"4", label:"4"}, {id:"8", label:"6 to 8"}, {id:"12", label:"12"}, {id:"16", label:"16"}, {id:"24", label:"24+"}], "vram"));
     w.append(gnote("Not sure? On Windows open Task Manager, then Performance. Memory shows your RAM and GPU shows Dedicated GPU memory."));
     w.append(out); draw();
-  }));
+  };
+  if (inline) return inlineLayer(render, opts.into, opts.after);
+  open("advisor", () => makePage("Find your model", render), swap);
 }
 
 /* ---------- Windows app (Tauri): models that run on this PC ---------- */
 const TAURI = window.__TAURI__ || null;
 const DESKTOP = !!(TAURI && TAURI.core && TAURI.core.invoke);
+// Browsers keep Ctrl N for themselves, so the website uses Ctrl Shift O.
+const NEW_KEY = DESKTOP ? "Ctrl N" : "Ctrl Shift O"; { const kb = $("#newChatDrawer kbd"); if (kb) kb.textContent = NEW_KEY; }
 // Windows app: our own title bar with real window controls, and no web page context menu.
 if (DESKTOP) {
   document.body.classList.add("native");
@@ -3868,7 +3909,7 @@ function brandLogo(id){
 /* ---------- Learn: short guides with real screens ---------- */
 const LEARN = [
   {id:"start", title:"Start chatting in a minute", sub:"Get a free key and send your first message.", mins:2, shot:"connect-2", logos:["openrouter", "googlegemini", "mistralai"], go:["Open Settings, Providers", () => toSettings("providers")], steps:[
-    ["connect-1", "Tap Connect a model", "On the welcome screen, tap Connect a model. Vesper talks to free AI providers, so all you need is a free key from one of them."],
+    ["connect-1", "Tap Connect a model", "On the home screen, tap Connect a model, or open Settings, Providers. Vesper talks to free AI providers, so all you need is a free key from one of them."],
     ["connect-2", "Pick a provider", "OpenRouter is the easiest start: one key opens many free models. Groq is the fastest. Google Gemini can read photos. You can add more later."],
     ["connect-3", "Paste your free key", "Tap Open to get your key on the provider's site, copy it, paste it here, then tap Save key and Test. The key stays on your device."],
     ["connect-4", "Say hello", "Back on the home screen, type anything or tap a suggestion. That's it."]]},
@@ -3877,7 +3918,7 @@ const LEARN = [
     [null, "Match the model to the job", "Use Gemini 2.5 Flash for photos and everyday questions, Llama 3.3 70B on Groq when you want instant replies, GPT OSS 120B on Cerebras for hard reasoning, and Auto when you just want something that works."],
     [null, "Hit a limit? Switch", "Every free plan has a daily cap. When one runs out, tap Change model on the message and pick another provider. Connecting two or three providers means you never stop."]]},
   {id:"pc", title:"Run AI on your own PC", sub:"Private, offline and free for good.", mins:3, shot:"pc-1", logos:["qwen", "google", "huggingface"], go:["Open Settings, Models", () => toSettings("advisor")], steps:[
-    ["pc-1", "Open Models on this PC", "In the Vesper app for Windows, go to Settings, Local models, Models on this PC. Vesper reads your memory and graphics card and shows what fits."],
+    ["pc-1", "Open Models on this PC", "In the Vesper app for Windows, go to Settings, Desktop app, Models on this PC. Vesper reads your memory and graphics card and shows what fits."],
     [null, "Download the best fit", "Tap Download on the Best for this PC pick. Models come straight from Hugging Face, and a broken download picks up where it stopped."],
     [null, "Tap Use and chat", "The first message loads the model, which takes a few seconds. After that it runs offline and nothing you type leaves your PC."],
     ["advisor", "On a phone instead?", "Open Which model fits my computer in Local models. It gives you the exact Ollama command for your PC, then you connect to it over WiFi."]]},
@@ -3908,13 +3949,13 @@ const LEARN = [
     ["memory-1", "Check and edit", "Settings, Memory lists everything it knows. Delete anything, or add facts yourself. It all stays on your device, and private chats are never remembered."],
     ["personalize", "Set how it replies", "Settings, Personalize: tell it about you and how you like answers, for example short and direct."]]},
   {id:"attach", title:"Photos, files and voice", sub:"Show it, tell it, hear it back.", mins:2, shot:"attach-1", logos:["googlegemini"], go:null, steps:[
-    ["attach-1", "Attach a photo or file", "Tap the paperclip. Photos are shrunk on your device before sending. Text files like notes, captions or code are read as text. Pick a model that can see, like Gemini 2.5 Flash, for photos."],
-    [null, "Talk instead of typing", "On your phone, tap the microphone next to send and speak. Tap it again to stop."],
+    ["attach-1", "Attach a photo or file", "Tap the plus in the message box, then Photos and files. Photos are shrunk on your device before sending. Text files like notes, captions or code are read as text. Pick a model that can see, like Gemini 2.5 Flash, for photos."],
+    [null, "Talk instead of typing", "Tap the microphone next to send and speak. Tap it again to stop."],
     [null, "Hear the answer", "Tap the speaker under any reply to have it read aloud by your device's voice."]]},
-  {id:"yours", title:"Make it yours", sub:"Finishes, styles and handy settings.", mins:1, shot:"finish", logos:[], go:["Choose a finish", () => openIcons()], steps:[
-    ["finish", "Pick a finish", "Settings, App icon. Each finish changes the logo and the colors of the whole app."],
-    [null, "Tune the replies", "Settings, Response style sets how creative and how long replies are. Enter key sends switches what Enter does."],
-    [null, "Keep things tidy", "Pin important chats to the top, search your history, and export a backup from Settings, Data."]]}
+  {id:"yours", title:"Make it yours", sub:"Themes, reply style and handy settings.", mins:1, shot:"theme", logos:[], go:["Open Settings, Appearance", () => toSettings("tab:Appearance")], steps:[
+    ["theme", "Pick a theme", "Settings, Appearance. Each theme changes the look of the whole app. You can also set the text size and chat width there."],
+    [null, "Tune the replies", "Settings, Personalization, Response style sets how creative and how long replies are. Settings, Chat sets which key sends."],
+    [null, "Keep things tidy", "Pin important chats to the top, search your history, and export a backup from Settings, Privacy and data."]]}
 ];
 const learnImg = n => "learn/" + n + ".jpg";
 function openLearn(swap){
@@ -3980,7 +4021,7 @@ $("#importFile").addEventListener("change", async e => {
     const j = JSON.parse(await f.text()); const list = Array.isArray(j) ? j : j.chats;
     if (!Array.isArray(list)) throw 0;
     let n = 0;
-    if (!Array.isArray(j) && Array.isArray(j.companions)) j.companions.forEach(k => { if (k && k.id && k.name && !compById(k.id)) S.companions.push({id:String(k.id), name:String(k.name).slice(0, 40), about:String(k.about || ""), style:String(k.style || ""), story:String(k.story || ""), greeting:String(k.greeting || ""), color:/^#[0-9a-f]{6}$/i.test(k.color) ? k.color : COMP_COLORS[0], photo:PHOTO_RE.test(k.photo || "") && k.photo.length < 400000 ? k.photo : undefined}); });
+    if (!Array.isArray(j) && Array.isArray(j.companions)) j.companions.forEach(k => { if (k && k.id && k.name && !compById(k.id)) S.companions.push({id:String(k.id), pid:CHAR_LIBRARY.some(p => p.pid === k.pid) ? k.pid : undefined, name:String(k.name).slice(0, 40), about:String(k.about || ""), style:String(k.style || ""), story:String(k.story || ""), greeting:String(k.greeting || ""), color:/^#[0-9a-f]{6}$/i.test(k.color) ? k.color : COMP_COLORS[0], photo:PHOTO_RE.test(k.photo || "") && k.photo.length < 400000 ? k.photo : undefined}); });
     if (!Array.isArray(j) && Array.isArray(j.memory)) addMemories(j.memory.map(m => m && m.text).filter(Boolean).map(String));
     list.forEach(c => {
       if (!c || !c.id || !Array.isArray(c.messages) || S.chats.some(x => x.id === c.id)) return;
@@ -3999,6 +4040,7 @@ function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add(
 /* boot */
 function syncEnterHint(){ input.setAttribute("enterkeyhint", enterSends() ? "send" : "enter"); }
 syncEnterHint();
+if (window.speechSynthesis) speechSynthesis.getVoices();
 applyIcon();
 applyBg();
 applyCalm();
