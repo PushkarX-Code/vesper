@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Node Folds · Hero preview</title>
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="../../../nodefolds/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(../../../nodefolds/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#000;--fg:#f2f1ee;--grey:#8b8a86;--line:rgba(242,241,238,.1);--accent:#FF6A1F;
+  --pad:clamp(20px,4.4vw,72px);
+  --settle:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+
+/* nav: solid, quiet, no glass */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:linear-gradient(#000 0,#000 100%);border-bottom:1px solid transparent;transition:border-color .5s}
+.nav.on{border-bottom-color:var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:16px;letter-spacing:-.015em}
+.brand svg{width:26px;height:26px;display:block;overflow:visible}
+.links{display:flex;gap:34px;font-size:14px;color:var(--grey)}
+.links a{transition:color .3s}
+.links a:hover{color:var(--fg)}
+@media (max-width:760px){.links{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:clamp(24px,4vw,72px);padding:120px var(--pad) 64px}
+.copy{position:relative;z-index:2;min-width:0}
+h1{margin:0;font-weight:600;font-size:clamp(52px,7.2vw,140px);line-height:.9;white-space:nowrap;letter-spacing:-.055em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .ln>span{display:block;will-change:transform}
+.lede{margin:clamp(22px,2.4vw,36px) 0 0;max-width:30ch;font-size:clamp(17px,1.35vw,21px);line-height:1.45;letter-spacing:-.012em;color:var(--grey)}
+.lede b{color:var(--fg);font-weight:500}
+.cta{margin-top:clamp(28px,3vw,44px)}
+
+/* the one main button: a dog ear folds down on hover */
+.btn{--h:54px;position:relative;display:inline-flex;align-items:center;gap:12px;height:var(--h);padding:0 26px 0 28px;background:var(--fg);color:#000;font-size:16px;font-weight:600;letter-spacing:-.01em;border-radius:3px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .55s var(--settle)}
+.btn::after{content:"";position:absolute;top:0;right:0;width:16px;height:16px;background:#c9c7c1;clip-path:polygon(0 0,0 0,0 0);transition:clip-path .55s var(--settle)}
+.btn svg{width:16px;height:16px;transition:transform .55s var(--settle)}
+.btn:hover,.btn:focus-visible{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.btn:hover::after,.btn:focus-visible::after{clip-path:polygon(0 0,0 100%,100% 100%)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* the sheet */
+.stage{position:relative;justify-self:end;width:min(30vw,460px);aspect-ratio:1;z-index:1}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sheet{will-change:transform,opacity}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;align-content:center;gap:28px;padding-top:96px;padding-bottom:48px}
+  .stage{order:-1;justify-self:start;width:min(56vw,300px)}
+  h1{font-size:clamp(44px,12.4vw,96px)}
+}
+
+/* below the hero, for the preview only */
+.next{min-height:70svh;display:flex;align-items:flex-end;padding:0 var(--pad) 72px;border-top:1px solid var(--line)}
+.next p{margin:0;max-width:34ch;font-size:clamp(22px,2.6vw,40px);line-height:1.15;letter-spacing:-.035em;color:#3c3b39}
+.next p b{color:var(--fg);font-weight:600}
+
+/* no JS or reduced motion: the logo simply sits */
+.js .pre{opacity:0}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Node Folds home"><svg id="navmark" viewBox="0 0 100 100" aria-hidden="true"></svg>Node Folds</a>
+  <nav class="links" aria-label="Main">
+    <a href="/vesper">Vesper</a><a href="#mission">Mission</a><a href="#build">What we build</a><a href="/contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="copy">
+    <h1 aria-label="Big ideas, folded simple."><span class="ln"><span class="pre">Big ideas,</span></span><span class="ln"><span class="pre">folded simple.</span></span></h1>
+    <p class="lede pre">Node Folds makes private AI apps. Our first, <b>Vesper</b>, runs on Windows and in your browser.</p>
+    <div class="cta pre"><a class="btn" href="/vesper">Explore Vesper<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+  </div>
+  <div class="stage" aria-hidden="true"><svg id="sheet" class="pre" viewBox="0 0 100 100"></svg></div>
+</section>
+
+<section class="next" id="mission">
+  <p><b>Next: Vesper.</b> The real app screen unfolds to full width right here. Built after your yes.</p>
+</section>
+</main>
+
+<script src="../../../nodefolds/vendor/gsap.min.js"></script>
+<script src="../../../nodefolds/vendor/ScrollTrigger.min.js"></script>
+<script src="../../../nodefolds/vendor/lenis.min.js"></script>
+<script>
+/* ---------- The Node Folds mark, built as paper ----------
+   Geometry is nf-icon.svg exactly: four quarters with a cut corner,
+   the folded flap, a 3.2 unit cross gap and the star opening.
+   The flap is the corner of the sheet folded over the line x + y = 35,
+   so a fold is a scale along that line's normal: s = -1 flat, s = 1 folded. */
+const NS = 'http://www.w3.org/2000/svg';
+const BODY = 'M27 8H44a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V27Z';
+const FLAP = 'M8 27 27 8V24a3 3 0 0 1-3 3Z';
+const STAR = 'M50 8C52 38 62 48 92 50C62 52 52 62 50 92C48 62 38 52 8 50C38 48 48 38 50 8Z';
+const PAPER = '#f2f1ee', BACK = '#FF6A1F';
+
+function el(tag, attrs, parent){ const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+
+function buildMark(svg, id, opts = {}){
+  const paper = opts.paper || PAPER, back = opts.back || BACK;
+  const defs = el('defs', {}, svg);
+  const mask = el('mask', {id: id + 'm', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 100, height: 100}, defs);
+  el('rect', {width: 100, height: 100, fill: '#fff'}, mask);
+  const star = el('path', {d: STAR, fill: '#000'}, mask);
+  const gv = el('rect', {x: 48.4, y: 0, width: 3.2, height: 100, fill: '#000'}, mask);
+  const gh = el('rect', {x: 0, y: 48.4, width: 100, height: 3.2, fill: '#000'}, mask);
+  const g = el('g', {mask: `url(#${id}m)`}, svg);
+  const flaps = [], patches = [];
+  for (let k = 0; k < 4; k++){
+    const q = el('g', {transform: `rotate(${k * 90} 50 50)`}, g);
+    el('path', {d: BODY, fill: paper}, q);
+    // fills the corner under the flat flap so no seam shows before it lifts
+    const under = el('path', {d: 'M11 8H30V30H8V11A3 3 0 0 1 11 8Z', fill: paper}, q);
+    // squares that hide the rounded inner corners while the sheet is still one piece
+    for (const [x, y] of [[44, 8], [8, 44], [44, 44]]) patches.push(el('rect', {x, y, width: 6.2, height: 6.2, fill: paper}, q));
+    const f = el('g', {}, q);
+    const front = el('path', {d: FLAP, fill: paper}, f);
+    const backP = el('path', {d: FLAP, fill: back}, f);
+    const shade = el('path', {d: FLAP, fill: '#000', opacity: 0}, f);
+    flaps.push({f, front, back: backP, shade, under});
+  }
+  const st = {crease: 1, star: 1, flaps: [1, 1, 1, 1]};
+  function render(){
+    const c = st.crease;
+    gv.setAttribute('transform', `translate(0 50) scale(1 ${c}) translate(0 -50)`);
+    gh.setAttribute('transform', `translate(50 0) scale(${c} 1) translate(-50 0)`);
+    const pOp = c < .85 ? 1 : Math.max(0, (1 - c) / .15);
+    for (const p of patches) p.setAttribute('opacity', pOp);
+    star.setAttribute('transform', `translate(50 50) scale(${st.star}) translate(-50 -50)`);
+    flaps.forEach((fl, i) => {
+      const s = st.flaps[i], h = (s - 1) / 2;
+      // scale by s along the normal (1,1)/√2 about the line x + y = 35
+      fl.f.setAttribute('transform', `matrix(${1 + h} ${h} ${h} ${1 + h} ${-(s - 1) * 17.5} ${-(s - 1) * 17.5})`);
+      fl.under.setAttribute('opacity', s < -.985 ? 1 : 0);
+      const up = s > 0;
+      fl.front.setAttribute('opacity', up ? 0 : 1);
+      fl.back.setAttribute('opacity', up ? 1 : 0);
+      // light falls off as the flap stands up, then returns as it lies down
+      fl.shade.setAttribute('opacity', (1 - Math.abs(s)) * (up ? .28 : .16));
+    });
+  }
+  render();
+  return {st, render};
+}
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = matchMedia('(max-width:860px)').matches;
+const hero = buildMark(document.getElementById('sheet'), 'hs');
+const nav = buildMark(document.getElementById('navmark'), 'ns');
+const pre = document.querySelectorAll('.pre');
+
+if (reduce || !window.gsap){
+  pre.forEach(n => n.classList.remove('pre'));
+} else {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // weighted smooth scroll; on touch screens the phone's own scrolling stays in charge
+  const lenis = new Lenis({lerp: .085, wheelMultiplier: .9, syncTouch: false});
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  // start flat: one sheet, no creases, corners open
+  Object.assign(hero.st, {crease: 0, star: 0, flaps: [-1, -1, -1, -1]});
+  hero.render();
+  gsap.set('#sheet', {opacity: 0, scale: .9, rotation: -7, transformOrigin: '50% 50%'});
+  gsap.set('h1 .ln>span', {yPercent: 105});
+  gsap.set('.lede,.cta', {y: 18});
+  pre.forEach(n => n.classList.remove('pre'));
+  gsap.set('.lede,.cta', {opacity: 0});
+
+  const k = phone ? .78 : 1;            // shorter on phones
+  const draw = () => hero.render();
+  const tl = gsap.timeline({delay: .25, defaults: {ease: 'power3.inOut'}});
+  tl.to('#sheet', {opacity: 1, scale: 1, rotation: 0, duration: 1.1 * k, ease: 'expo.out'}, 0)
+    .to(hero.st, {crease: 1, duration: .75 * k, ease: 'power2.inOut', onUpdate: draw}, .45 * k)
+    .to(hero.st.flaps, {0: 1, duration: .95 * k, onUpdate: draw}, 1.0 * k)
+    .to(hero.st.flaps, {1: 1, duration: .95 * k, onUpdate: draw}, 1.12 * k)
+    .to(hero.st.flaps, {2: 1, duration: .95 * k, onUpdate: draw}, 1.24 * k)
+    .to(hero.st.flaps, {3: 1, duration: .95 * k, onUpdate: draw}, 1.36 * k)
+    .to(hero.st, {star: 1, duration: .9 * k, ease: 'expo.out', onUpdate: draw}, 2.05 * k)
+    .to('h1 .ln>span', {yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: .12}, .55 * k)
+    .to('.lede', {opacity: 1, y: 0, duration: 1, ease: 'expo.out'}, 1.15 * k)
+    .to('.cta', {opacity: 1, y: 0, duration: 1, ease: 'expo.out'}, 1.35 * k);
+
+  // leaving the hero: copy and sheet drift apart a little, reversible
+  gsap.timeline({scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}})
+    .to('.copy', {yPercent: -14, opacity: .25, ease: 'none'}, 0)
+    .to('.stage', {yPercent: -22, ease: 'none'}, 0);
+
+  // nav logo: unfolds as you leave a section and folds shut as the next one settles
+  const navDraw = () => nav.render();
+  ScrollTrigger.create({start: 0, end: 'max', onUpdate(){
+    const y = lenis.scroll, vh = innerHeight;
+    const f = Math.abs(Math.cos(Math.PI * y / (vh * 1.2)));   // 1 = folded, 0 = flat
+    const s = -1 + 2 * Math.pow(f, .6);
+    nav.st.flaps = [s, s, s, s]; nav.st.star = .35 + .65 * f; navDraw();
+  }});
+  ScrollTrigger.create({start: 8, end: 'max', toggleClass: {targets: '#nav', className: 'on'}});
+}
+</script>
+</body>
+</html>
