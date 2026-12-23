@@ -253,10 +253,52 @@ footer a:hover{color:#fff}
 .card .when{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
 .dtx .btn{margin-top:28px}
 @media (max-width:860px){.ngrid .card.full{grid-column:auto}}
+
+/* hero: the sheet that folds into the logo */
+:root{--paper:#f2f1ee;--orange:#ff6a1f;--grey:#9b9a96}
+.nf-sheet{position:relative;display:block;aspect-ratio:1;perspective:1500px}
+.nf-sheet i{position:absolute;display:block}
+.nf-cam,.nf-q,.nf-flap{transform-style:preserve-3d}
+.nf-cam{inset:0}
+.nf-q{left:0;top:0;width:50%;height:50%;transform-origin:100% 100%}
+.nf-body,.nf-tip{inset:0;background:var(--paper)}
+.nf-shade{inset:0;background:#000;opacity:0}
+.nf-flap{left:0;top:0;width:45.24%;height:45.24%}
+.nf-front,.nf-back{inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.nf-front{background:var(--paper);clip-path:polygon(0 100%,0 16%,1.2% 9.8%,4.7% 4.7%,9.8% 1.2%,16% 0,100% 0)}
+.nf-back{background:var(--orange);transform:rotate3d(1,-1,0,180deg);clip-path:polygon(100% 0,100% 84%,98.8% 90.2%,95.3% 95.3%,90.2% 98.8%,84% 100%,0 100%)}
+.nf-cast{left:0;top:0;width:49%;height:49%;background:#000;opacity:0;clip-path:polygon(92% 0,100% 100%,0 92%)}
+.hero2{position:relative;height:190svh}
+.hero2 .hold{position:sticky;top:0;height:100svh;overflow:hidden}
+.hero2 .in{position:relative;width:calc(100% - clamp(40px,8vw,160px));height:100%;margin:0 auto}
+#heroText{position:absolute;left:0;bottom:clamp(44px,9svh,104px);z-index:2;transform-origin:0 100%;perspective:1200px}
+.hero2 h1{margin:0;font-weight:600;font-size:min(8.2vw,17svh);line-height:.94;letter-spacing:-.055em;color:var(--paper);margin-left:-.035em}
+.hero2 .ln{display:block;perspective:900px}.hero2 .ln>span{display:block;transform-origin:50% 100%;white-space:nowrap;width:max-content}
+.hero2 p{margin:clamp(20px,3.4svh,34px) 0 0;max-width:31em;font-size:clamp(17px,1.32vw,22px);line-height:1.45;color:var(--grey);letter-spacing:-.012em}
+.hero2 p b{display:block;color:var(--paper);font-weight:500}
+.hero2 .cta{margin-top:clamp(22px,3.6svh,36px)}
+#stage{position:absolute;right:0;top:50%;width:min(36vw,64svh);margin-top:calc(min(36vw,64svh) / -2 - 5svh);will-change:transform}
+/* buttons are small sheets: the corner folds in when you point at them */
+.fold-btn{--c:0px;position:relative;display:inline-flex;align-items:center;height:56px;padding:0 30px;background:var(--paper);color:#000;font-weight:600;font-size:17px;letter-spacing:-.015em;border-radius:3px;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%);transition:--c .45s cubic-bezier(.2,.7,.2,1)}
+@property --c{syntax:"<length>";inherits:true;initial-value:0px}
+.fold-btn::after{content:"";position:absolute;right:0;top:0;width:var(--c);height:var(--c);background:var(--orange);clip-path:polygon(0 0,100% 100%,0 100%)}
+.fold-btn:hover,.fold-btn:focus-visible{--c:17px}.fold-btn:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--orange)}
+.nav{top:0;width:100%;max-width:none;padding:0 clamp(20px,4vw,80px);height:68px;border-radius:0;background:#000;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.nav #navSheet{width:26px;height:26px;perspective:none}.nav #navSheet .nf-back{background:#b9b8b4}.nav #navSheet .nf-cast{display:none}
+.nav .fold-btn{height:40px;padding:0 18px;font-size:14.5px;opacity:0;visibility:hidden;transition:--c .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility .35s}
+.past-hero .nav .fold-btn{opacity:1;visibility:visible}
+.nav .links{white-space:nowrap}.nav .links a{transition:color .3s}@media (max-width:900px){.nav .links{display:none}}
+.calm .hero2{height:100svh}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .hero2{height:165svh}.nav{height:60px;padding:0 22px}
+  #stage{right:auto;left:50%;top:calc(60px + 4svh);width:min(68vw,36svh);margin:0 0 0 calc(min(68vw,36svh) / -2)}
+  .hero2 .in{width:calc(100% - 44px)}
+  .hero2 h1{font-size:min(14.2vw,10.5svh)}
+  #heroText{bottom:max(28px,4.5svh)}
+}
 </style>
 </head>
 <body>
-<div class="grain"></div><div class="vignette"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="nfw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1ece8"/></linearGradient>
@@ -269,21 +311,19 @@ footer a:hover{color:#fff}
 </svg>
 
 <nav class="nav">
-  <a class="brand" href="#top"><img src="img/nodefolds-mark-white.svg" alt="">Node Folds</a>
+  <a class="brand" href="#top"><span id="navSheet"></span>Node Folds</a>
   <div class="links"><a href="#mission">Mission</a><a href="#build">What we build</a><a href="#products">Products</a><a href="#model">How we work</a><a href="#roadmap">Roadmap</a></div>
-  <a class="btn w" href="vesper">Explore Vesper</a>
+  <a class="fold-btn" href="vesper">Explore Vesper</a>
 </nav>
 
-<section class="scene hero" id="top"><div class="pin">
-  <div class="beam m" id="beam"></div><div class="halo m" id="halo"></div>
-  <div class="m" id="heroIn" style="position:relative">
-    <a class="pill fade" style="animation-delay:.2s" href="vesper"><b>New</b>Meet Vesper, an AI you can trust →</a>
-    <div style="display:flex;justify-content:center"><div class="mark m" id="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><g mask="url(#nfm)"><g><g class="q" style="animation-delay:0.25s"><use href="#nfq"/></g></g><g transform="rotate(90 50 50)"><g class="q" style="animation-delay:0.40s"><use href="#nfq"/></g></g><g transform="rotate(180 50 50)"><g class="q" style="animation-delay:0.55s"><use href="#nfq"/></g></g><g transform="rotate(270 50 50)"><g class="q" style="animation-delay:0.70s"><use href="#nfq"/></g></g></g></svg><i class="gl"></i></div></div>
-    <h1 class="m" id="h1"><span class="ln"><span style="animation-delay:.35s">Big ideas,</span></span><span class="ln"><span class="grad" style="animation-delay:.55s">folded simple.</span></span></h1>
-    <p class="lede fade" style="animation-delay:1.1s">Node Folds builds technology that gives one person the power of an entire team.</p>
-    <div class="ctas fade" style="animation-delay:1.3s"><a class="btn w" href="vesper">Explore Vesper</a><a class="btn g" href="#mission">Our mission</a></div>
+<section class="hero2" id="top"><div class="hold"><div class="in">
+  <div id="heroText">
+    <h1><span class="ln"><span>Big ideas,</span></span><span class="ln"><span>folded simple.</span></span></h1>
+    <p class="up">Node Folds makes private AI apps, starting with Vesper. <b>No account. No ads. No selling data.</b></p>
+    <div class="cta up"><a class="fold-btn" href="vesper">Explore Vesper</a></div>
   </div>
-</div></section>
+  <div id="stage"><div id="sheet"><noscript><img src="img/nodefolds-mark-white.svg" alt=""></noscript></div></div>
+</div></div></section>
 
 <section class="scene mani" id="mission"><div class="pin"><div class="wrap">
   <div class="eyebrow">Our mission</div>
@@ -397,6 +437,11 @@ footer a:hover{color:#fff}
   </div>
 </footer>
 
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/fold.js"></script>
+<script src="js/hero.js"></script>
 <script>
 // Every outside link lives here. Leave a value empty to hide that link until it exists.
 const LINKS = {
@@ -409,7 +454,7 @@ const LINKS = {
   privacy: "privacy",
   terms: "terms",
   email: "mailto:hello@nodefolds.com",
-  x: "", reddit: "", instagram: "", youtube: "", linkedin: ""
+  x: "https://x.com/nodefolds", reddit: "", instagram: "", youtube: "", linkedin: ""
 };
 // The product lineup. Add a new object here when a new product is ready.
 const PRODUCTS = [
@@ -432,7 +477,7 @@ document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.datase
   const wp = $("#words"); wp.innerHTML = wp.textContent.split(" ").map(w => "<span>" + w + "</span>").join(" "); const words = [...wp.children];
   // cards spotlight
   $$(".card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", e.clientX - r.left + "px"); c.style.setProperty("--y", e.clientY - r.top + "px"); }));
-  const hero = $(".hero"), mani = $(".mani"), theater = $(".theater"), folds = $(".folds");
+  const mani = $(".mani"), theater = $(".theater"), folds = $(".folds");
   const tts = $$(".dtx"), rvs = $$(".rv"), fxs = $$(".fx"), fqs = $$(".fqi"), fls = $$(".fl"), mqs = $$(".fprog .mq"), fcount = $("#fcount"); let lastCount = "";
   // smoothed values glide toward their targets, like a camera move
   const S = {}, T = {}; const k = RM ? 1 : .16;
@@ -459,14 +504,7 @@ document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.datase
       return;
     }
     const vh = innerHeight, y = scrollY;
-    const R = [hero, null, mani, theater].map(el => { if (!el) return null; const r = el.getBoundingClientRect(); return at(r.top, r.height, vh); });
-    // hero: the logo flies toward you, the words drift back
-    const h = sm("hero", R[0].p), he = ease(h);
-    $("#mark").style.transform = "scale(" + (1 + he * 5) + ")"; $("#mark").style.opacity = 1 - clamp(h * 2.2);
-    $("#h1").style.transform = "translateY(" + (-he * 90) + "px) scale(" + (1 - he * .18) + ")"; $("#h1").style.opacity = 1 - clamp(h * 1.8 - .2);
-    $("#heroIn").style.opacity = 1 - clamp(h * 2.2);
-    $("#beam").style.opacity = .7 + he * .6; $("#beam").style.transform = "translateX(-50%) scaleY(" + (1 + he * .5) + ")";
-    $("#halo").style.transform = "scale(" + (1 + he * 1.6) + ")"; $("#halo").style.opacity = 1 - clamp(h * 1.3);
+    const R = [null, null, mani, theater].map(el => { if (!el) return null; const r = el.getBoundingClientRect(); return at(r.top, r.height, vh); });
     // what we build: each fold lifts out and lights up, then all four come together
     { const r = folds.getBoundingClientRect(), fr = at(r.top, r.height, vh);
       const fp = sm("folds", fr.p), fe = ease(sm("foldsIn", fr.enter)), n = 5, f = fp * (n - .35) - .5;
