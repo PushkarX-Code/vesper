@@ -1,6 +1,8 @@
 // Vesper for Windows. The window shows the same app as the web version; this file adds what a web page
 // cannot do: read the PC's memory and graphics card, download models, and run them with the bundled
 // llama.cpp engine (llama-server), which speaks the same chat API the app already uses.
+mod workspace;
+
 use futures_util::StreamExt;
 use serde::Serialize;
 use std::{
@@ -356,6 +358,8 @@ fn engine_status(state: State<'_, AppState>) -> Status {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .manage(workspace::Workspace::default())
         .manage(AppState {
             engine: Mutex::new(Engine::default()),
             cancels: Mutex::new(HashMap::new()),
@@ -368,7 +372,19 @@ pub fn run() {
             delete_model,
             start_engine,
             stop_engine,
-            engine_status
+            engine_status,
+            workspace::ws_pick,
+            workspace::ws_info,
+            workspace::ws_close,
+            workspace::ws_list,
+            workspace::ws_read,
+            workspace::ws_write,
+            workspace::ws_rename,
+            workspace::ws_delete,
+            workspace::ws_is_dir,
+            workspace::run_command,
+            workspace::stop_command,
+            workspace::open_url
         ])
         .setup(|app| {
             // Use the real bundled Vesper icon for the window and the system tray.
@@ -428,7 +444,10 @@ pub fn run() {
                         let _ = window.hide();
                     }
                 }
-                tauri::RunEvent::Exit => stop(&app.state::<AppState>()),
+                tauri::RunEvent::Exit => {
+                    stop(&app.state::<AppState>());
+                    workspace::stop_all(&app.state::<workspace::Workspace>());
+                }
                 _ => {}
             }
         });
