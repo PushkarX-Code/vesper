@@ -1,6 +1,7 @@
 // The Node Folds sheet: one square of paper, white in front and orange behind, that folds into the real logo.
 // All numbers come from design/nodefolds/mark.svg (a 100 by 100 drawing, the sheet spans 8 to 92).
 // tx and ty tilt it, lift opens single corners a little.
+// quarters folds each quarter by itself, as four numbers from 0 to 1.
 // sheet.draw({fold, lay}) draws any moment: fold 0 is flat, 1 is the logo. lay 1 is lying down, 0 faces you.
 window.NodeFold = (() => {
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -21,17 +22,18 @@ window.NodeFold = (() => {
   return function(host){
     host.classList.add("nf-sheet"); host.setAttribute("aria-hidden", "true"); host.innerHTML = "";
     const cam = el("nf-cam", host), Q = SX.map(() => { const q = el("nf-q", cam), b = el("nf-body", q), bs = el("nf-shade", b), cast = el("nf-cast", b), t = el("nf-tip", q), ts = el("nf-shade", t), f = el("nf-flap", q), fr = el("nf-front", f), bk = el("nf-back", f); return {q, b, bs, cast, t, ts, f, fs:el("nf-shade", fr), ks:el("nf-shade", bk)}; });
-    let lastS = -1, lastC = -1;
-    return {draw({fold = 1, lay = 0, crease = 1, tx = 0, ty = 0, lift = null}){
+    
+    return {draw({fold = 1, lay = 0, crease = 1, tx = 0, ty = 0, lift = null, quarters = null}){
+      if (quarters) crease = 0;
       const L = io(clamp(lay)), A = crease * Math.sin(Math.PI * part(fold, .02, .28)), B = crease * Math.sin(Math.PI * part(fold, .2, .46));
       cam.style.transform = "scale(" + (1 - .14 * L).toFixed(4) + ") rotateX(" + (56 * L + tx).toFixed(3) + "deg) rotateY(" + ty.toFixed(3) + "deg) rotateZ(" + (-38 * L).toFixed(3) + "deg)";
-      const s = io(part(fold, .84, 1)), c = Math.cos(io(part(fold, .66, .9)) * Math.PI / 2);
-      if (s !== lastS) { const v = body(s); Q.forEach(o => { o.b.style.clipPath = v; }); lastS = s; }
-      if (c !== lastC) { const v = tip(c); Q.forEach(o => { o.t.style.clipPath = v; o.t.style.opacity = c < .004 ? 0 : 1; }); lastC = c; }
       Q.forEach((o, i) => {
+        const k = quarters ? quarters[i] : 0, s = io(quarters ? part(k, .72, 1) : part(fold, .84, 1)), c = Math.cos(io(quarters ? part(k, .42, .85) : part(fold, .66, .9)) * Math.PI / 2);
+        if (s !== o.s) { o.b.style.clipPath = body(s); o.s = s; }
+        if (c !== o.c) { o.t.style.clipPath = tip(c); o.t.style.opacity = c < .004 ? 0 : 1; o.c = c; }
         o.q.style.transform = "rotateY(" + (SX[i] * -34 * A).toFixed(3) + "deg) rotateX(" + (SY[i] * 34 * B).toFixed(3) + "deg) rotateZ(" + i * 90 + "deg)";
         const shade = A * (SX[i] > 0 ? .34 : .06) + B * (SY[i] > 0 ? .34 : .06); o.bs.style.opacity = shade.toFixed(3); o.ts.style.opacity = Math.max(shade, (1 - c) * .82).toFixed(3);
-        const f = io(part(fold, .4 + i * .035, .64 + i * .035)) * (1 - (lift ? lift[i] : 0)), up = Math.sin(Math.PI * f);
+        const f = io(quarters ? part(k, 0, .6) : part(fold, .4 + i * .035, .64 + i * .035)) * (1 - (lift ? lift[i] : 0)), up = Math.sin(Math.PI * f);
         o.f.style.transform = "translateZ(" + (f * .6).toFixed(2) + "px) rotate3d(1,-1,0," + (-180 * f).toFixed(3) + "deg)";
         o.fs.style.opacity = Math.min(.6, shade + up * .4).toFixed(3); o.ks.style.opacity = (up * .3).toFixed(3); o.cast.style.opacity = (f > .5 ? (.1 + up * .22) : 0).toFixed(3);
       });
