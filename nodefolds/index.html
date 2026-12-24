@@ -245,7 +245,7 @@ footer a:hover{color:#fff}
 .nf-front{background:var(--paper);clip-path:polygon(0 100%,0 16%,1.2% 9.8%,4.7% 4.7%,9.8% 1.2%,16% 0,100% 0)}
 .nf-back{background:var(--orange);transform:rotate3d(1,-1,0,180deg);clip-path:polygon(100% 0,100% 84%,98.8% 90.2%,95.3% 95.3%,90.2% 98.8%,84% 100%,0 100%)}
 .nf-cast{left:0;top:0;width:49%;height:49%;background:#000;opacity:0;clip-path:polygon(92% 0,100% 100%,0 92%)}
-.hero2{position:relative;height:280svh}
+.hero2{position:relative;height:320svh}
 .hero2 .hold{position:sticky;top:0;height:100svh;overflow:hidden}
 .hero2 .in{position:relative;z-index:1;width:calc(100% - 2 * clamp(20px,4vw,80px));height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;padding:calc(68px + 11svh) 0 clamp(32px,6svh,64px)}
 .hero2 h1{margin:0;font-weight:650;font-size:min(12.75vw,35svh);line-height:.96;letter-spacing:-.062em;color:var(--paper);cursor:default}
@@ -260,16 +260,17 @@ footer a:hover{color:#fff}
 .hero2 .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
 .hero2 p{margin:0;max-width:34em;font-size:clamp(18px,1.6vw,27px);line-height:1.38;color:var(--grey);letter-spacing:-.02em}
 .hero2 p b{display:block;color:var(--paper);font-weight:500}
-/* the sheet: big, then a letter in the headline, then the screen Vesper opens on */
+/* the sheet: big, then a letter in the headline, then a page that covers the screen and carries the mission */
 #stage{position:absolute;left:0;top:0;width:var(--B);height:var(--B);z-index:2;pointer-events:none;transform-origin:0 0;visibility:hidden;perspective:2600px}
 #stage .r3{position:absolute;inset:0;transform-style:preserve-3d}
 #stage #sheet{position:absolute;inset:0}
-.pan{--m:calc(var(--B) * .011);position:absolute;top:0;height:100%;background:#0b0b0d;overflow:hidden;border:0 solid var(--paper);border-width:var(--m) 0}
-.pan img{position:absolute;top:0;height:calc(var(--B) - 2 * var(--m));width:calc(var(--B) * 1.44 - 2 * var(--m));max-width:none}
-.pan i{position:absolute;inset:calc(var(--m) * -1);background:#000;opacity:0}
-.pan.c{left:0;width:100%;opacity:0}.pan.c img{left:calc(var(--B) * -.22 + var(--m))}
-.pan.l{right:calc(100% - .5px);width:22%;transform-origin:100% 50%;visibility:hidden;border-left-width:var(--m)}.pan.l img{left:0}
-.pan.r{left:calc(100% - .5px);width:22%;transform-origin:0 50%;visibility:hidden;border-right-width:var(--m)}.pan.r img{right:0}
+.page{position:absolute;inset:0;z-index:3;background:var(--paper);color:#0b0b0a;visibility:hidden}
+.page .pin2{width:calc(100% - 2 * clamp(20px,4vw,80px));height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;padding:calc(68px + 11svh) 0 clamp(32px,6svh,64px)}
+.page h2{margin:0;font-weight:650;font-size:min(12.2vw,20svh);line-height:.98;letter-spacing:-.062em;color:#0b0b0a}
+.page h2 .dim .t,.page h2 .dim .b{color:#8b8a86}
+.page p{margin:0;max-width:24em;font-size:clamp(18px,1.9vw,32px);line-height:1.32;letter-spacing:-.025em;color:#0b0b0a}
+.calm .hero2 .hold{position:static;height:auto}.calm .hero2 .in{height:100svh}.calm .page{position:relative;min-height:100svh;visibility:visible}.calm .page .pin2{min-height:100svh}
+#mission{position:absolute;left:0;top:200svh}.calm #mission{top:100svh}
 /* buttons are small sheets: the corner folds in when you point at them */
 .fold-btn{--c:0px;position:relative;display:inline-flex;align-items:center;height:56px;padding:0 30px;background:var(--paper);color:#000;font-weight:600;font-size:17px;letter-spacing:-.015em;border-radius:3px;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%);transition:--c .45s cubic-bezier(.2,.7,.2,1)}
 @property --c{syntax:"<length>";inherits:true;initial-value:0px}
@@ -280,13 +281,12 @@ footer a:hover{color:#fff}
 .nav .fold-btn{height:40px;padding:0 18px;font-size:14.5px;opacity:0;visibility:hidden;transition:--c .45s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility .35s}
 .past-hero .nav .fold-btn{opacity:1;visibility:visible}
 .nav .links{white-space:nowrap}.nav .links a{transition:color .3s}@media (max-width:900px){.nav .links{display:none}}
-.calm .hero2{height:100svh}
+.calm .hero2{height:auto}
 @media (max-width:760px),(max-aspect-ratio:1/1){
-  .hero2{height:230svh}.nav{height:60px;padding:0 22px}
+  .hero2{height:250svh}.nav{height:60px;padding:0 22px}
   .hero2 .in{width:calc(100% - 44px);padding:calc(60px + 9svh) 0 max(28px,4.5svh)}
   .hero2 h1{font-size:min(20.5vw,15svh)}.hero2 .ln.two{flex-wrap:wrap;gap:0 .2em}.hero2 .ln.two::after{content:"";order:1;width:100%}.hero2 .ln.two .last{order:2}
-  .pan.c{border-width:var(--m)}
-  .pan.c img{height:calc(var(--B) * 1.3);width:calc(var(--B) * 1.872);left:calc(var(--B) * -.412)}
+  .page .pin2{width:calc(100% - 44px);padding:calc(60px + 9svh) 0 max(28px,4.5svh)}.page h2{font-size:min(13.9vw,13svh)}#mission{top:140svh}
   .hero2 .foot{flex-direction:column;align-items:flex-start;gap:26px}
 }
 </style>
@@ -306,24 +306,22 @@ footer a:hover{color:#fff}
 <nav class="nav">
   <a class="brand" href="#top"><span id="navSheet"></span>Node Folds</a>
   <div class="links"><a href="#mission">Mission</a><a href="#build">What we build</a><a href="#products">Products</a><a href="#model">How we work</a><a href="#roadmap">Roadmap</a></div>
-  <a class="fold-btn" href="vesper">Explore Vesper</a>
+  <a class="fold-btn" href="#products">Our products</a>
 </nav>
 
 <section class="hero2" id="top"><div class="hold">
   <div class="in">
     <h1 aria-label="Big ideas, folded simple."><span class="ln"><span class="fw"><span class="t">Big</span><span class="b" data-w="Big" aria-hidden="true"></span></span><span class="fw"><span class="t">ideas,</span><span class="b" data-w="ideas," aria-hidden="true"></span></span></span><span class="ln two"><span class="fw dim"><span class="t">folded</span><span class="b" data-w="folded" aria-hidden="true"></span></span><span id="slot"></span><span class="fw last"><span class="t">simple.</span><span class="b" data-w="simple." aria-hidden="true"></span></span></span></h1>
-    <div class="foot"><p>Node Folds makes private AI apps, starting with Vesper.<b>No account. No ads. No selling data.</b></p><a class="fold-btn" href="vesper">Explore Vesper</a></div>
+    <div class="foot"><p>Node Folds makes private AI apps.<b>No ads. No selling data. Ever.</b></p><a class="fold-btn" href="#products">Our products</a></div>
   </div>
   <div id="stage"><div class="r3">
-    <div class="pan l"><img src="img/app-details.webp" alt=""><i></i></div><div class="pan r"><img src="img/app-details.webp" alt=""><i></i></div>
-    <div id="sheet"></div><div class="pan c"><img src="img/app-details.webp" alt="The Vesper app, answering a question about launching a coffee brand"></div>
+    <div id="sheet"></div>
   </div></div>
-</div></section>
-
-<section class="scene mani" id="mission"><div class="pin"><div class="wrap">
-  <div class="eyebrow">Our mission</div>
-  <p id="words">One person with the right tools should be able to do what once took a studio, an agency or a whole company. We fold complex technology into simple products that anyone can own. That is Node Folds.</p>
-</div></div></section>
+  <div class="page"><div class="pin2">
+    <h2 aria-label="One person. The power of an entire team."><span class="ln"><span class="fw"><span class="t">One</span><span class="b" data-w="One" aria-hidden="true"></span></span><span class="fw"><span class="t">person.</span><span class="b" data-w="person." aria-hidden="true"></span></span></span><span class="ln"><span class="fw dim"><span class="t">The</span><span class="b" data-w="The" aria-hidden="true"></span></span><span class="fw dim"><span class="t">power</span><span class="b" data-w="power" aria-hidden="true"></span></span><span class="fw dim"><span class="t">of</span><span class="b" data-w="of" aria-hidden="true"></span></span></span><span class="ln"><span class="fw"><span class="t">an</span><span class="b" data-w="an" aria-hidden="true"></span></span><span class="fw"><span class="t">entire</span><span class="b" data-w="entire" aria-hidden="true"></span></span><span class="fw"><span class="t">team.</span><span class="b" data-w="team." aria-hidden="true"></span></span></span></h2>
+    <p>We fold complex technology into simple products that anyone can own.</p>
+  </div></div>
+</div><i id="mission"></i></section>
 
 <section class="scene folds" id="build"><div class="pin">
   <div class="ftext">
@@ -354,19 +352,6 @@ footer a:hover{color:#fff}
   <h2 class="rv">Made by Node Folds.</h2>
   <p class="sub rv">Simple tools for big ideas. Every one is private by design and free to start.</p>
   <div class="pgrid" id="pgrid"></div>
-</div></section>
-
-<section class="scene theater" id="studio"><div class="pin">
-  <div>
-    <div class="eyebrow">Our first product</div>
-    <div class="dtexts">
-      <div class="dtx m"><span class="chip">Vesper</span><h3>An AI you<br>can trust.</h3><p>Every free AI in one private app, with memory and models that run on your own PC.</p><a class="btn w" href="vesper">Explore Vesper</a></div>
-      <div class="dtx m" style="opacity:0"><span class="chip">Vesper Studio</span><h3>A studio in<br>one sentence.</h3><p>Images and video from a single prompt, saved to your own Library.</p><a class="btn w" href="vesper#studio">See Studio</a></div>
-    </div>
-  </div>
-  <div class="dstage"><div class="duo">
-    <div class="device m" id="ipad"><div class="screen"><div class="shots"><img src="img/app-home.webp" alt="Vesper home" width="2200" height="1528"><img src="img/app-studio.webp" alt="Vesper Studio" width="2200" height="1528"></div></div></div>
-  </div></div>
 </div></section>
 
 <section class="nextw" id="model"><div class="wrap">
@@ -468,12 +453,10 @@ document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.datase
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const sect = el => { const r = el.getBoundingClientRect(), vh = innerHeight; return { p: clamp(-r.top / (r.height - vh)), enter: clamp(1 - r.top / vh), r }; };
-  // words
-  const wp = $("#words"); wp.innerHTML = wp.textContent.split(" ").map(w => "<span>" + w + "</span>").join(" "); const words = [...wp.children];
   // cards spotlight
   $$(".card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", e.clientX - r.left + "px"); c.style.setProperty("--y", e.clientY - r.top + "px"); }));
-  const mani = $(".mani"), theater = $(".theater"), folds = $(".folds");
-  const tts = $$(".dtx"), rvs = $$(".rv"), fxs = $$(".fx"), fqs = $$(".fqi"), fls = $$(".fl"), mqs = $$(".fprog .mq"), fcount = $("#fcount"); let lastCount = "";
+  const folds = $(".folds");
+  const rvs = $$(".rv"), fxs = $$(".fx"), fqs = $$(".fqi"), fls = $$(".fl"), mqs = $$(".fprog .mq"), fcount = $("#fcount"); let lastCount = "";
   // smoothed values glide toward their targets, like a camera move
   const S = {}, T = {}; const k = RM ? 1 : .16;
   const sm = (key, target) => { T[key] = target; if (S[key] === undefined) S[key] = target; return S[key]; };
@@ -494,12 +477,10 @@ document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.datase
   function render(){
     if (RM) {
       // Keep the page readable without scroll-driven movement when motion is reduced.
-      words.forEach(el => { el.style.opacity = 1; });
       fxs.forEach((el, i) => { el.style.display = i === fxs.length - 1 ? "" : "none"; }); mqs.forEach(m => m.classList.add("on")); fcount.textContent = "All four, together.";
       return;
     }
     const vh = innerHeight, y = scrollY;
-    const R = [null, null, mani, theater].map(el => { if (!el) return null; const r = el.getBoundingClientRect(); return at(r.top, r.height, vh); });
     // what we build: each fold lifts out and lights up, then all four come together
     { const r = folds.getBoundingClientRect(), fr = at(r.top, r.height, vh);
       const fp = sm("folds", fr.p), fe = ease(sm("foldsIn", fr.enter)), n = 5, f = fp * (n - .35) - .5;
@@ -526,19 +507,6 @@ document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.datase
       $("#fmark").style.transform = "translateY(" + ((1 - fe) * 6) + "vh) scale(" + (.9 + fe * .1 + all * .03 + shock * .025) + ")"; $("#fmark").style.opacity = clamp(fe * 1.3);
       $("#fglow").style.opacity = Math.min(1, (.2 + all * .55 + shock * .6) * fe); $("#fglow").style.transform = "scale(" + (.8 + all * .25) + ")";
     }
-    // principles: words light up as you read
-    const mp = sm("mani", R[2].p), lit = mp * 1.15 * words.length;
-    words.forEach((w, i) => w.style.opacity = .13 + .87 * clamp(lit - i));
-    // studio: the iPad rises with Image Studio, then the phone with Video Studio slides up over it
-    const th = R[3], tp = sm("theater", th.p), e1 = ease(clamp(tp / .3)), e2 = ease(clamp((tp - .45) / .3));
-    const ip = $("#ipad"), sh = ip.querySelectorAll("img"), small = innerWidth <= 860;
-    ip.style.transform = small ? "translateY(" + ((1 - e1) * 8) + "vh) scale(" + (.94 + e1 * .06) + ")"
-      : "translateY(" + ((1 - e1) * 22) + "vh) rotateX(" + ((1 - e1) * 14) + "deg) rotateY(" + (-4 + e1 * 4) + "deg) scale(" + (.9 + e1 * .1) + ")";
-    ip.style.opacity = .3 + e1 * .7;
-    sh[0].style.transform = "scale(" + (1 - e2 * .08) + ")"; sh[0].style.opacity = 1 - e2 * .45;
-    sh[1].style.zIndex = 2; sh[1].style.transform = "translateY(" + ((1 - e2) * 100) + "%)";
-    tts[0].style.opacity = clamp(e1 * 1.6) * (1 - clamp((tp - .4) / .1)); tts[0].style.pointerEvents = tp < .45 ? "auto" : "none"; tts[1].style.pointerEvents = tp >= .5 ? "auto" : "none"; tts[0].style.transform = "translateY(" + ((1 - e1) * 30 - clamp((tp - .4) / .1) * 20) + "px)";
-    tts[1].style.opacity = clamp((tp - .55) / .1); tts[1].style.transform = "translateY(" + ((1 - clamp((tp - .55) / .1)) * 30) + "px)";
     // the rest rises in gently
   }
   if ("IntersectionObserver" in window) {

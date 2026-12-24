@@ -1,32 +1,36 @@
 // Hero: a big sheet folds itself small and becomes part of the headline. It reacts to the pointer,
-// and as you scroll it flies out, opens flat and Vesper unfolds from it.
+// and as you scroll it flies out, opens flat and becomes the page the mission is written on.
 (() => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || !window.gsap || !window.ScrollTrigger, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const root = document.documentElement, hero = $(".hero2"), stage = $("#stage"), slot = $("#slot"), sheet = NodeFold($("#sheet")), nav = NodeFold($("#navSheet"));
-  const words = $$(".fw").map(el => ({el, t:el.querySelector(".t"), b:el.querySelector(".b"), open:calm ? 1 : 0, bend:0})), foot = $(".hero2 .foot");
-  const C = $(".pan.c"), L = $(".pan.l"), R = $(".pan.r"), cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), part = (p, a, b) => cl((p - a) / (b - a)), io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, mix = (a, b, t) => a + (b - a) * t;
+  const words = $$(".in .fw").map(el => ({el, t:el.querySelector(".t"), b:el.querySelector(".b"), open:calm ? 1 : 0, bend:0})), foot = $(".hero2 .foot");
+  const page = $(".page"), says = $$(".page .fw").map(el => ({t:el.querySelector(".t"), b:el.querySelector(".b"), bend:0})), pageText = $(".page p"), cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), part = (p, a, b) => cl((p - a) / (b - a)), io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, mix = (a, b, t) => a + (b - a) * t;
   nav.draw({fold:1});
-  let P = {}, small = false;
-  // Three places for the sheet: the middle of the screen, its slot in the headline, and the open screen.
+  let P = {};
+  // Three places for the sheet: the middle of the screen, its slot in the headline, and the whole screen.
   function measure(){
-    const h = hero.querySelector(".hold").getBoundingClientRect(), s = slot.getBoundingClientRect(), W = h.width, H = h.height, top = W > 760 ? 68 : 60; small = matchMedia("(max-width:760px),(max-aspect-ratio:1/1)").matches;
-    const big = Math.min(W * .8, H * .74), end = small ? Math.min(W * .92, H * .7) : Math.min(W * .94 / 1.44, H - top - 44), B = Math.round(Math.max(big, end)); stage.style.setProperty("--B", B + "px");
+    const h = hero.querySelector(".hold").getBoundingClientRect(), s = slot.getBoundingClientRect(), W = h.width, H = h.height;
+    const big = Math.min(W * .8, H * .74), cover = Math.max(W, H) * 1.14, B = Math.round(big); stage.style.setProperty("--B", B + "px");
     const at = (cx, cy, size) => ({x:cx - size / 2, y:cy - size / 2, s:size / B});
-    P = {big:at(W / 2, H / 2, big), slot:at(s.left - h.left + s.width / 2, s.top - h.top + s.height / 2, s.width * 1.04), end:at(W / 2, top + (H - top) / 2 - 6, end)};
+    P = {big:at(W / 2, H / 2, big), slot:at(s.left - h.left + s.width / 2, s.top - h.top + s.height / 2, s.width * 1.04), end:at(W / 2, H / 2, big), k:cover / big};
   }
   const st = {fold:calm ? 1 : 0, go:calm ? 1 : 0, out:0, foot:0, tx:0, ty:0, pop:0, l0:0, l1:0, l2:0, l3:0};
+  // A word opens from its crease: the top half first, then the bottom half swings down.
+  function unfold(w, k){
+    const low = io(part(k, .35, 1)), top = io(part(k, 0, .5));
+    w.b.style.transform = "rotateX(" + (mix(178, 0, low) + w.bend * low).toFixed(2) + "deg)"; w.b.style.opacity = (low < .5 ? 0 : mix(.35, 1, low * 2 - 1) * (1 - w.bend / 130)).toFixed(3);
+    w.t.style.transform = "rotateX(" + mix(-88, 0, top).toFixed(2) + "deg)"; w.t.style.opacity = top < .02 ? 0 : 1;
+  }
   function draw(){
-    const o = st.out, g = io(st.go), fly = io(part(o, .06, .46)), open = part(o, .1, .5);
-    const a = P.big, b = P.slot, e = P.end, s = mix(mix(a.s, b.s, g), e.s, fly) * (1 + st.pop * (1 - fly)), base = mix(mix(a.s, b.s, g), e.s, fly), B = parseFloat(stage.style.getPropertyValue("--B")), off = (s - base) * B / 2;
+    const o = st.out, g = io(st.go), fly = io(part(o, .05, .36)), open = part(o, .08, .38), grow = io(part(o, .36, .58));
+    const a = P.big, b = P.slot, e = P.end, s = mix(mix(a.s, b.s, g), e.s, fly) * (1 + st.pop * (1 - fly)) * mix(1, P.k, grow), base = mix(mix(a.s, b.s, g), e.s, fly), B = parseFloat(stage.style.getPropertyValue("--B")), off = (s - base) * B / 2;
     stage.style.transform = "translate3d(" + (mix(mix(a.x, b.x, g), e.x, fly) - off).toFixed(2) + "px," + (mix(mix(a.y, b.y, g), e.y, fly) - off).toFixed(2) + "px,0) scale(" + s.toFixed(5) + ")"; stage.style.visibility = "visible";
     const still = 1 - fly;
     sheet.draw({fold:Math.min(st.fold, 1 - open), lay:.9 * (1 - st.fold / .8) * still, crease:1 - cl(o * 8), tx:st.tx * still, ty:st.ty * still, lift:[st.l0 * still, st.l1 * still, st.l2 * still, st.l3 * still]});
-    // the screen prints on the flat sheet, then its two sides swing out from behind
-    const pr = part(o, .5, .6), u = 1 - io(part(o, .56, .86)); C.style.opacity = pr; $("#sheet").style.visibility = pr >= 1 ? "hidden" : "inherit"; // phones keep the square, its sides stay folded
-    [[L, -1], [R, 1]].forEach(([p, d], i) => { p.style.visibility = !small && pr > .98 ? "visible" : "hidden"; p.style.transform = "rotateY(" + (d * 180 * u).toFixed(2) + "deg)"; p.lastElementChild.style.opacity = (u * .9).toFixed(3); });
-    words.forEach((w, i) => { const away = io(part(o, .02 + i * .025, .24 + i * .025)), k = Math.min(w.open, 1 - away), low = io(part(k, .35, 1)), top = io(part(k, 0, .5));
-      w.b.style.transform = "rotateX(" + (mix(178, 0, low) + w.bend * low).toFixed(2) + "deg)"; w.b.style.opacity = (low < .5 ? 0 : mix(.35, 1, low * 2 - 1) * (1 - w.bend / 130)).toFixed(3);
-      w.t.style.transform = "rotateX(" + mix(-88, 0, top).toFixed(2) + "deg)"; w.t.style.opacity = top < .02 ? 0 : 1; });
+    // once it covers the screen the creases press flat and the mission folds open on it
+    if (!calm) { page.style.visibility = o > .56 ? "visible" : "hidden"; page.style.opacity = part(o, .56, .62); const p = part(o, .82, .92); pageText.style.opacity = p; pageText.style.transform = "translateY(" + ((1 - p) * 18).toFixed(1) + "px)"; stage.style.opacity = o > .64 ? 0 : 1; }
+    says.forEach((w, i) => unfold(w, calm ? 1 : part(o, .6 + i * .022, .74 + i * .022)));
+    words.forEach((w, i) => { const away = io(part(o, .02 + i * .025, .24 + i * .025)), k = Math.min(w.open, 1 - away); unfold(w, k); });
     const f = part(o, 0, .16); foot.style.opacity = (1 - f) * (calm ? 1 : cl(st.foot || 0)); foot.style.transform = "translateY(" + (-f * 24 + (calm ? 0 : (1 - cl(st.foot || 0)) * 18)).toFixed(1) + "px)"; foot.style.visibility = f > .99 ? "hidden" : "visible";
   }
   measure(); draw();
