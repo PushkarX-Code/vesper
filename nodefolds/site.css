@@ -136,6 +136,29 @@ footer a:hover{color:#fff}
 @media (max-width:760px),(max-aspect-ratio:1/1){
   .trust{height:210svh}.trust .in{width:calc(100% - 44px)}.acts{padding-inline:22px;--fs:min(22vw,30svh)}.trust .in{padding:calc(60px + 9svh) 0 max(28px,4.5svh)}.trust h2{font-size:min(12.9vw,13svh)}
 }
+/* how we work: one sheet, three panels. Paper exists today, a dashed outline is a plan */
+.work{position:relative;height:400svh;--g:clamp(20px,4vw,80px);--row:calc((100svh - 68px - 24px) / 3)}
+.work .in{position:relative;height:100svh;margin:0 var(--g);perspective:2600px}
+.work .top{position:absolute;inset:68px 0 24px}
+.work h2{margin:0;font-weight:650;font-size:min(15.2vw,calc(var(--row) * .92));line-height:var(--row);letter-spacing:-.062em;color:var(--paper);white-space:nowrap}
+.work .top .say{position:absolute;left:0;bottom:clamp(8px,3svh,30px)}
+.leaf{position:absolute;inset:68px 0 24px;transform-style:preserve-3d}
+.fp{position:relative;height:var(--row);display:flex;align-items:center;justify-content:space-between;gap:4vw;padding:0 clamp(18px,2.4vw,46px);background:var(--paper);color:#0b0b0a;transform-origin:50% 0;overflow:hidden}
+.fp.plan{background:#000;color:var(--paper)}
+.fp.plan::before{content:"";position:absolute;inset:0;border:2px dashed #77766f;border-top:0;pointer-events:none}
+.fp::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--sh,0);pointer-events:none}
+.fp strong{font-weight:650;font-size:min(16vw,calc(var(--row) * .86));line-height:1;letter-spacing:-.055em;margin-top:-.1em}
+.fp.plan strong{color:#000;-webkit-text-stroke:4px var(--paper);paint-order:stroke fill}
+.fp div{width:min(36%,520px);flex:none}
+.fp h3{margin:0 0 .3em;font-weight:650;font-size:clamp(22px,min(2.3vw,4.4svh),44px);line-height:1.05;letter-spacing:-.04em}
+.fp h3 span{color:#8e8e8b;font-weight:500}
+.fp p{margin:0;font-size:clamp(15px,min(1.35vw,2.5svh),23px);line-height:1.4;letter-spacing:-.01em;color:#55544f}
+.fp.plan p{color:#a3a39e}
+.calm .work{height:auto}.calm .work .hold,.calm .work .in{height:auto;position:relative}.calm .work .top,.calm .work .leaf{position:relative;inset:auto}.calm .work .top .say{position:static;margin:0 0 6svh}.calm .work{padding:12svh 0}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .work{height:350svh;--g:22px}.fp{flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(8px,1.6svh,20px);padding:0 18px}
+  .fp strong{font-size:min(24vw,calc(var(--row) * .44))}.fp.plan strong{-webkit-text-stroke-width:3px}.fp div{width:min(100%,560px)}.fp p{font-size:clamp(14px,1.75svh,21px);line-height:1.35}
+}
 /* products page */
 .phead{width:calc(100% - 2 * clamp(20px,4vw,80px));margin:0 auto;padding:calc(68px + 11svh) 0 12svh}
 .phead h1{margin:0 0 6svh;font-weight:650;font-size:min(12.75vw,30svh);line-height:.96;letter-spacing:-.062em;color:var(--paper)}
