@@ -180,6 +180,24 @@ footer a:hover{color:#fff}
 @media (max-width:760px),(max-aspect-ratio:1/1){
   .road{height:560svh;--g:22px;--h:min(44svh,66vw);--fs:40vw}.rs{top:calc(68px + 9svh)}.pt b{-webkit-text-stroke-width:3px}.road li{height:auto;top:calc(68px + 9svh + var(--h) + 5svh);bottom:auto}.road .key{font-size:9.9vw;bottom:auto;top:calc(68px + 9svh + var(--h) * .55 + 5svh)}
 }
+/* ending: the page itself folds into the logo and becomes the full stop of the last line */
+.fin{position:relative;height:400svh}
+.fin .hold{background:#000}
+.page0{position:absolute;inset:0;background:var(--paper);pointer-events:none}
+#fstage{position:absolute;left:0;top:0;width:var(--B);height:var(--B);transform-origin:0 0}
+#fsheet{width:100%;height:100%}
+.fin .ask,.fin .in{position:absolute;left:clamp(20px,4vw,80px);right:clamp(20px,4vw,80px);top:0;height:100svh;margin:0;padding:calc(68px + 7svh) 0 clamp(28px,6svh,60px)}
+.fin .ask,.fin h2{font-weight:650;font-size:min(19vw,29svh);line-height:1.02;letter-spacing:-.064em;margin:0}
+.fin .ask{color:#0b0b0a}
+.fin .in{display:flex;flex-direction:column;justify-content:space-between}
+.fin h2{color:var(--paper)}
+#fslot{display:inline-block;width:.6em;height:.6em;margin-left:.02em;vertical-align:baseline;position:relative;top:.05em}
+.foot2{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.foot2 .say{max-width:27em}
+.calm .fin,.calm .fin .hold{height:auto}.calm .fin .ask{position:relative;left:0;right:0;height:auto;padding:12svh clamp(20px,4vw,80px);background:var(--paper)}.calm .page0{display:none}.calm .fin .in{position:relative;left:0;right:0;margin:0 clamp(20px,4vw,80px)}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .fin{height:350svh}.fin .ask,.fin .in{left:22px;right:22px}.fin .ask{font-size:min(21vw,20svh)}.fin h2{font-size:min(25vw,20svh)}.foot2{flex-direction:column;align-items:flex-start;gap:26px}
+}
 /* products page */
 .phead{width:calc(100% - 2 * clamp(20px,4vw,80px));margin:0 auto;padding:calc(68px + 11svh) 0 12svh}
 .phead h1{margin:0 0 6svh;font-weight:650;font-size:min(12.75vw,30svh);line-height:.96;letter-spacing:-.062em;color:var(--paper)}

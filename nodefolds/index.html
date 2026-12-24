@@ -29,61 +29,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Node Folds","alternateName":["Nodefolds","NodeFolds"],"url":"https://nodefolds.com/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Node Folds","alternateName":["Nodefolds","NodeFolds"],"url":"https://nodefolds.com","email":"hello@nodefolds.com","logo":"https://nodefolds.com/img/nf-icon-512.png","sameAs":["https://x.com/nodefolds","https://www.reddit.com/user/nodefolds/","https://www.youtube.com/@NodeFolds","https://github.com/PushkarX-Code/vesper"]}</script>
 <link rel="preload" href="inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-:root{--bg:#000;--fg:#f5f5f4;--soft:#c9c9c6;--muted:#8e8e8b;--line:rgba(255,255,255,.09);--accent:#6ea8ff;--gold:#f0c26b;--ease:cubic-bezier(.2,.7,.2,1)}
-*{box-sizing:border-box}
-html{background:var(--bg);color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{margin:0;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.wrap{width:min(1180px,100% - 40px);margin:0 auto}
-.btn{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:600;transition:transform .3s var(--ease),background .2s,box-shadow .3s}
-.btn.w{background:#f5f5f4;color:#000}.btn.w:hover{box-shadow:0 10px 40px rgba(255,255,255,.2);transform:translateY(-1px)}
-.btn.g{color:#eee;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}.btn.g:hover{background:rgba(255,255,255,.07)}
-.btn:active{transform:scale(.97)}
-@media (max-width:760px){.links{display:none}}
-.grad{background:linear-gradient(120deg,#fff 5%,#a9c8ff 45%,#f0c26b 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-/* chapters */
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
-h2{margin:0;font-size:clamp(38px,5.8vw,76px);font-weight:600;letter-spacing:-.045em;line-height:1.02}
-.sub{font-size:clamp(17px,1.7vw,20px);color:var(--muted);line-height:1.5;margin:18px 0 0;max-width:520px}
-/* cards */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
-@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media (max-width:600px){.grid{grid-template-columns:1fr}}
-.card{position:relative;padding:28px;border-radius:26px;background:#0c0c0f;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;min-height:220px}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgba(110,168,255,.16),transparent 45%);opacity:0;transition:opacity .4s}
-.card:hover::before{opacity:1}
-.card .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(110,168,255,.12);color:var(--accent);margin-bottom:22px}
-.card h3{margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-.02em}
-.card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.5}
-.card.wide{grid-column:span 2;display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:end;padding-bottom:0}
-.card.wide img{width:100%;height:auto;border-radius:16px 16px 0 0;box-shadow:0 0 0 1px var(--line)}
-@media (max-width:600px){.card.wide{grid-column:auto;grid-template-columns:1fr}}
-.rv{opacity:0;transform:translate3d(0,28px,0) scale(.99);transition:opacity .72s var(--ease) var(--reveal-delay,0ms),transform .84s var(--ease) var(--reveal-delay,0ms)}.rv.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
-.nextw{padding:12vh 0 8vh}
-.ngrid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:48px}
-.ngrid .card{grid-column:span 2;min-height:230px}.ngrid .card.big{grid-column:span 3}
-@media (max-width:860px){.ngrid{grid-template-columns:1fr}.ngrid .card,.ngrid .card.big{grid-column:auto}}
-.end{padding:16vh 0 10vh;text-align:center}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-
-
-/* Node Folds theme: ember */
-:root{--accent:#ff8a4c}
-.grad{background:linear-gradient(120deg,#fff 5%,#ffc8a6 45%,#ff6a1f 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card::before{background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgba(255,110,40,.16),transparent 45%)}
-.card .ic{background:rgba(255,110,40,.12);color:var(--accent)}
-.grid.g2{grid-template-columns:repeat(2,1fr)}@media (max-width:700px){.grid.g2{grid-template-columns:1fr}}
-.fold{min-height:300px;display:flex;flex-direction:column}
-.fold .n{font-size:13px;font-weight:600;letter-spacing:.16em;color:#77777e;margin-bottom:auto}
-.fold h3{font-size:30px!important;letter-spacing:-.035em!important;margin-top:60px!important}
-.fold p{font-size:17px!important;max-width:460px}
-.ngrid .card.full{grid-column:span 6;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.ngrid .card.full h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;margin:0}
-.card .when{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
-@media (max-width:860px){.ngrid .card.full{grid-column:auto}}
-</style>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -180,10 +125,13 @@ h2{margin:0;font-size:clamp(38px,5.8vw,76px);font-weight:600;letter-spacing:-.04
   <p class="key">Flat is here today.<b>Folded is still a plan.</b></p>
 </div></div></section>
 
-<section class="end" id="contact"><div class="wrap">
-  <h2 class="rv">Build what is next<br><span class="grad">with us.</span></h2>
-  <p class="sub rv" style="margin:20px auto 0">Node Folds is independent. Partners, builders and people who believe in the mission, we would love to hear from you.</p>
-  <div class="ctas rv"><a class="btn w" href="contact">Get in touch</a><a class="btn g" data-link="kofi">Support our work</a></div>
+<section class="fin" id="contact"><div class="hold">
+  <div id="fstage"><div id="fsheet"></div></div><div class="page0"></div>
+  <p class="ask" aria-label="Got a big idea?"><span class="ln"><span class="fw"><span class="t">Got</span><span class="b" data-w="Got" aria-hidden="true"></span></span><span class="fw"><span class="t">a</span><span class="b" data-w="a" aria-hidden="true"></span></span></span><span class="ln"><span class="fw"><span class="t">big</span><span class="b" data-w="big" aria-hidden="true"></span></span><span class="fw"><span class="t">idea?</span><span class="b" data-w="idea?" aria-hidden="true"></span></span></span></p>
+  <div class="in">
+    <h2 aria-label="Let’s fold it."><span class="ln"><span class="fw"><span class="t">Let’s</span><span class="b" data-w="Let’s" aria-hidden="true"></span></span></span><span class="ln"><span class="fw"><span class="t">fold</span><span class="b" data-w="fold" aria-hidden="true"></span></span><span class="fw"><span class="t">it</span><span class="b" data-w="it" aria-hidden="true"></span></span><i id="fslot"></i></span></h2>
+    <div class="foot2"><p class="say">Node Folds is independent.<b>Partners, builders and people who believe in the mission, we would love to hear from you.</b></p><a class="fold-btn" href="contact">Get in touch</a></div>
+  </div>
 </div></section>
 
 <footer>
@@ -218,17 +166,6 @@ h2{margin:0;font-size:clamp(38px,5.8vw,76px);font-weight:600;letter-spacing:-.04
 <script src="js/trust.js"></script>
 <script src="js/work.js"></script>
 <script src="js/road.js"></script>
-<script>
-(() => {
-  const $$ = s => [...document.querySelectorAll(s)], rvs = $$(".rv");
-  // cards spotlight
-  $$(".card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", e.clientX - r.left + "px"); c.style.setProperty("--y", e.clientY - r.top + "px"); }));
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -7% 0px",threshold:.08});
-    const positions = new Map();
-    rvs.forEach(el => { const parent = el.parentElement, index = positions.get(parent) || 0; positions.set(parent,index + 1); el.style.setProperty("--reveal-delay",Math.min(index * 70,280) + "ms"); io.observe(el); });
-  } else rvs.forEach(el => el.classList.add("in"));
-})();
-</script>
+<script src="js/end.js"></script>
 </body>
 </html>
