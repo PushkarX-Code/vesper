@@ -159,6 +159,27 @@ footer a:hover{color:#fff}
   .work{height:350svh;--g:22px}.fp{flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(8px,1.6svh,20px);padding:0 18px}
   .fp strong{font-size:min(24vw,calc(var(--row) * .44))}.fp.plan strong{-webkit-text-stroke-width:3px}.fp div{width:min(100%,560px)}.fp p{font-size:clamp(14px,1.75svh,21px);line-height:1.35}
 }
+/* roadmap: one long strip. Now is flat paper, every later step stays more tightly folded */
+.road{position:relative;height:620svh;--g:clamp(20px,4vw,80px);--h:47svh;--fs:min(38svh,30vw)}
+.road .in{position:relative;height:100svh;margin:0 var(--g);perspective:3200px;perspective-origin:50% 45%}
+.road .top{position:absolute;inset:0;padding:calc(68px + 7svh) 0 clamp(28px,6svh,60px);display:flex;flex-direction:column;justify-content:space-between}
+.road h2{margin:0;font-weight:650;font-size:min(15.2vw,27svh);line-height:1.02;letter-spacing:-.062em;color:var(--paper);white-space:nowrap}
+.rs{position:absolute;left:0;top:calc(68px + 5svh);height:var(--h);transform-style:preserve-3d;transform-origin:0 0}
+.pt,.pt i{position:absolute;left:0;top:0;height:100%;display:block;transform-style:preserve-3d}
+.pt i{overflow:hidden;transform-origin:0 50%;--f:#0b0b0a;background:var(--f);box-sizing:border-box;border:2px dashed #77766f;border-width:2px 0 2px 2px}
+.pt i:nth-child(even){--f:#1f1e1c}
+.pt:last-child i:last-child{border-right-width:2px}
+.pt b{position:absolute;top:0;padding:0 .18em 0 .14em;font-style:normal;font-weight:650;font-size:var(--fs);line-height:calc(var(--h) - .06em);letter-spacing:-.055em;white-space:pre;color:var(--f);-webkit-text-stroke:4px var(--paper);paint-order:stroke fill}
+.pt.now i{--f:var(--paper);border:0}.pt.now b{color:#0b0b0a;-webkit-text-stroke:0}
+.road ol{list-style:none;margin:0;padding:0}
+.road li{position:absolute;left:0;bottom:clamp(28px,6svh,60px);height:26svh;width:min(100%,920px);opacity:0}
+.road h3{margin:0 0 .3em;font-weight:650;font-size:clamp(28px,min(4vw,7svh),72px);line-height:1;letter-spacing:-.05em;color:var(--paper)}.road h3>span:not(.sr){color:#8e8e8b;font-weight:500}
+.road li p{margin:0;font-size:clamp(17px,min(1.6vw,2.9svh),27px);line-height:1.4;letter-spacing:-.015em;color:#a3a39e;max-width:30em;text-wrap:balance}
+.road .key{position:absolute;left:0;bottom:clamp(28px,6svh,60px);margin:0;font-weight:650;font-size:min(8.6vw,13svh);line-height:1.04;letter-spacing:-.058em;color:#77766f;opacity:0}.road .key b{display:block;font-weight:650;color:var(--paper)}
+.calm .road{height:auto;padding:12svh 0}.calm .road .hold,.calm .road .in{height:auto;overflow:visible}.calm .road .top,.calm .road .rs,.calm .road li,.calm .road .key{position:relative;inset:auto;opacity:1;height:auto;padding:0}.calm .road .rs{margin:8svh 0 6svh}.calm .road li{margin:0 0 5svh}.calm .road .top .say{margin-top:4svh}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .road{height:560svh;--g:22px;--h:min(44svh,66vw);--fs:40vw}.rs{top:calc(68px + 9svh)}.pt b{-webkit-text-stroke-width:3px}.road li{height:auto;top:calc(68px + 9svh + var(--h) + 5svh);bottom:auto}.road .key{font-size:9.9vw;bottom:auto;top:calc(68px + 9svh + var(--h) * .55 + 5svh)}
+}
 /* products page */
 .phead{width:calc(100% - 2 * clamp(20px,4vw,80px));margin:0 auto;padding:calc(68px + 11svh) 0 12svh}
 .phead h1{margin:0 0 6svh;font-weight:650;font-size:min(12.75vw,30svh);line-height:.96;letter-spacing:-.062em;color:var(--paper)}
