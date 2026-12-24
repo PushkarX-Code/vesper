@@ -48,8 +48,7 @@ img{display:block;max-width:100%}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
 h2{margin:0;font-size:clamp(38px,5.8vw,76px);font-weight:600;letter-spacing:-.045em;line-height:1.02}
 .sub{font-size:clamp(17px,1.7vw,20px);color:var(--muted);line-height:1.5;margin:18px 0 0;max-width:520px}
-/* features */
-.feats{padding:16vh 0 12vh}
+/* cards */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
 @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media (max-width:600px){.grid{grid-template-columns:1fr}}
 .card{position:relative;padding:28px;border-radius:26px;background:#0c0c0f;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;min-height:220px}
@@ -137,6 +136,17 @@ h2{margin:0;font-size:clamp(38px,5.8vw,76px);font-weight:600;letter-spacing:-.04
 
 <section id="products"><a class="plink" href="products"><span>Simple tools for big ideas. Every one is private by design and free to start.</span><strong>Our products</strong></a></section>
 
+<section class="trust" id="principles"><div class="hold"><div class="in">
+  <h2 aria-label="No ads. No selling data. Ever."><span class="ln"><span class="fw"><span class="t">No</span><span class="b" data-w="No" aria-hidden="true"></span></span><span class="fw"><span class="t">ads.</span><span class="b" data-w="ads." aria-hidden="true"></span></span></span><span class="ln"><span class="fw"><span class="t">No</span><span class="b" data-w="No" aria-hidden="true"></span></span><span class="fw"><span class="t">selling</span><span class="b" data-w="selling" aria-hidden="true"></span></span><span class="fw"><span class="t">data.</span><span class="b" data-w="data." aria-hidden="true"></span></span></span><span class="ln"><span class="fw slab"><span class="t">Ever.</span><span class="b" data-w="Ever." aria-hidden="true"></span></span></span></h2>
+  <p class="say">We earn only when we build something worth paying for.<b>Your attention and your data are never the product.</b></p>
+</div></div></section>
+
+<section class="trio">
+  <div><div class="ob" data-ob="private" aria-hidden="true"><i class="rig"><i class="base"></i><i class="dot"></i><i class="fl4" style="--r:0deg"><i></i></i><i class="fl4" style="--r:90deg"><i></i></i><i class="fl4" style="--r:180deg"><i></i></i><i class="fl4" style="--r:270deg"><i></i></i></i></div><h3>Private</h3><p class="say">What you make and say stays yours. We build so that we never need to see it.</p></div>
+  <div><div class="ob" data-ob="yours" aria-hidden="true"><i class="rig"><i class="base"></i><i class="slip"></i><i class="front"></i></i></div><h3>Yours</h3><p class="say">AI that can run on hardware you own. No account and no lock in.</p></div>
+  <div><div class="ob" data-ob="simple" aria-hidden="true"><i class="rig"><i class="pl p1"><i class="pl"><i class="pl"><i class="pl"></i></i></i></i></i></div><h3>Simple</h3><p class="say">Serious power, folded into products that feel calm and obvious to use.</p></div>
+</section>
+
 <section class="nextw" id="model"><div class="wrap">
   <div class="eyebrow rv">How we work</div>
   <h2 class="rv">Free to start.<br>Built to last.</h2>
@@ -145,17 +155,6 @@ h2{margin:0;font-size:clamp(38px,5.8vw,76px);font-weight:600;letter-spacing:-.04
     <div class="card rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Products</h3><p>Our apps are free to use, with no account. As they grow, optional upgrades will add more power for the people who want it.</p></div>
     <div class="card rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></div><h3>Platform</h3><p>We plan to open the engine behind our apps to developers, so they can build private AI into their own products.</p></div>
     <div class="card rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg></div><h3>Enterprise</h3><p>We plan to bring Node Folds inside organizations that need their AI and their data to stay on their own machines.</p></div>
-    <div class="card full rv"><h3>No ads. No selling data. Ever.</h3><p style="max-width:520px">We earn only when we build something worth paying for. Your attention and your data are never the product.</p></div>
-  </div>
-</div></section>
-
-<section class="feats" id="principles"><div class="wrap">
-  <div class="eyebrow rv">Principles</div>
-  <h2 class="rv">What we will<br>never trade.</h2>
-  <div class="grid">
-    <div class="card rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Private by design</h3><p>What you make and say stays yours. We build so that we never need to see it.</p></div>
-    <div class="card rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg></div><h3>Yours to own</h3><p>Our tools run on hardware you own and keep working offline. No lock in.</p></div>
-    <div class="card rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></div><h3>Simple by default</h3><p>Serious power, folded into products that feel calm and obvious to use.</p></div>
   </div>
 </div></section>
 
@@ -207,6 +206,7 @@ h2{margin:0;font-size:clamp(38px,5.8vw,76px);font-weight:600;letter-spacing:-.04
 <script src="js/site.js"></script>
 <script src="js/hero.js"></script>
 <script src="js/build.js"></script>
+<script src="js/trust.js"></script>
 <script>
 (() => {
   const $$ = s => [...document.querySelectorAll(s)], rvs = $$(".rv");
